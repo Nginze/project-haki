@@ -3,6 +3,8 @@
 
 #include "Haki/Logging/Logger.h"
 #include "Haki/Scene/Components.h"
+#include "Haki/Network/NetworkManager.h"
+#include "Haki/Scripting/ScriptNetwork.h"
 #include "Haki/Scripting/ScriptRuntime.h"
 #include "Haki/Systems/PhysicsSystem.h"
 
@@ -414,6 +416,7 @@ bool ScriptSystem::Initialize(entt::registry &registry, PhysicsSystem *physics, 
     state->Runtime.ViewportAspect = viewportAspect_;
     state->Runtime.Registry = &registry;
     state->Runtime.Physics = physics;
+    state->Runtime.Network = NetworkManager::Active();
     state->Root = std::move(scriptRoot);
     state->SceneScriptPath = std::move(sceneScript);
     state->ModuleCache = state->Lua.create_table();
@@ -440,6 +443,7 @@ void ScriptSystem::Shutdown()
     }
     if (state_)
     {
+        CloseSceneConnections(state_->Runtime);
         // Drop every Lua reference before the state itself goes away.
         state_->Instances.clear();
         state_->SceneInstance.reset();

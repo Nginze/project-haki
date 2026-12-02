@@ -21,6 +21,7 @@ namespace Haki
 {
 
 class AssetCatalog;
+class NetworkManager;
 class SceneSerializer;
 
 class Game
@@ -74,6 +75,8 @@ private:
     ImGuiManager imguiManager_;
 #endif
     SceneManager sceneManager_;
+    // Engine networking (HTTP, UDP, WebSocket), published to Lua as `net`. Pumped once per fixed tick.
+    std::unique_ptr<NetworkManager> network_;
 #if HAKI_ENABLE_DEBUG_CAMERA
     CameraSystem debugCameraSystem_;
     bool freeLookActive_ = false;

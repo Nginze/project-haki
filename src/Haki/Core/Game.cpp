@@ -10,7 +10,9 @@
 #include "Haki/AssetManager/AssetManager.h"
 #include "Haki/Input/InputManager.h"
 #include "Haki/Logging/Logger.h"
+#include "Haki/Network/NetworkManager.h"
 #include "Haki/Physics/PhysicsCore.h"
+#include "Haki/Scripting/ScriptNetwork.h"
 #include "Haki/Serialization/SceneSerializer.h"
 #include "Haki/Systems/PlayerControllerSystem.h"
 
@@ -106,6 +108,10 @@ bool Game::InitializeSystems() {
     AssetManager::Shutdown();
     return false;
   }
+
+  // Before scenes load: scripts pick up the active manager when they initialize.
+  network_ = std::make_unique<NetworkManager>();
+  NetworkManager::SetActive(network_.get());
 
   if (!Input::InputManager::initialize(window_.GetNativeWindow())) {
     Logger::Error() << "Input manager initialization failed";
@@ -253,6 +259,10 @@ bool Game::Run() {
         PlayerControllerSystem::Update(scene->GetRegistry(), playerInput);
         scene->SetGameplayInputEnabled(!freeLook && !keyboardCaptured,
                                        !mouseCaptured);
+      }
+      // Deliver network messages and HTTP results before scripts run this tick.
+      if (network_) {
+        network_->Update();
       }
       sceneManager_.Update(static_cast<float>(FixedDeltaTime));
       accumulator -= FixedDeltaTime;
@@ -553,6 +563,9 @@ void Game::ShutdownSystems() {
 #endif
   PersistProjectSettings(0, true);
   sceneManager_.Shutdown();
+  // Scenes closed their own connections; persistent ones end here, before the manager.
+  CloseAllPersistentConnections();
+  network_.reset();
 #if HAKI_ENABLE_IMGUI
   imguiManager_.SetDefaultFont(nullptr);
   imguiManager_.Shutdown();

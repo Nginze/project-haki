@@ -60,5 +60,11 @@ class ScriptAuthoringTests(unittest.TestCase):
                     self.assertIn('---@field '+member+' number',meta)
                 else:
                     self.assertTrue(any(re.search(r'function '+owner+r'[:.]'+member+r'\(',meta) for owner in classes),f'Missing Lua definition: {variable}.{member}')
+        network=(TOOLS.parent/'src/Haki/Scripting/ScriptNetwork.cpp').read_text()
+        for variable,owner in {'net':'net','json':'json','connection':'Connection','request':'HttpRequest'}.items():
+            members=set(re.findall(r'\b'+variable+r'\["([^"]+)"\]',network))
+            self.assertTrue(members,f'No {variable} bindings found')
+            for member in members:
+                self.assertRegex(meta,r'function '+owner+r'[:.]'+member+r'\(',f'Missing Lua definition: {variable}.{member}')
 
 if __name__=='__main__':unittest.main()

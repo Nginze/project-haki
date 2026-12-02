@@ -1,6 +1,7 @@
 // The Lua API exposed to gameplay scripts. Each section below is one Lua module/type.
 
 #include "Haki/Scripting/ScriptRuntime.h"
+#include "Haki/Scripting/ScriptNetwork.h"
 
 #include "Haki/AssetManager/AnimationClip.h"
 #include "Haki/AssetManager/AssetManager.h"
@@ -976,6 +977,7 @@ void RegisterScriptBindings(sol::state &lua, ScriptRuntime &runtime)
     RegisterInput(lua, runtime);
     RegisterDraw(lua, runtime);
     RegisterLog(lua);
+    RegisterNetwork(lua, runtime);
     lua.create_named_table("time");
     UpdateScriptTime(lua, runtime);
 }

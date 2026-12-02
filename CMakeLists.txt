@@ -362,6 +362,12 @@ if(BUILD_TESTING)
     add_test(NAME Framebuffer.Lifecycle COMMAND FramebufferTests)
     set_tests_properties(Framebuffer.Lifecycle PROPERTIES SKIP_RETURN_CODE 77)
 
+    add_executable(NetworkTests src/Tests/Network/NetworkTests.cpp)
+    target_link_libraries(NetworkTests PRIVATE HakiEngine)
+    add_test(NAME Network.Udp COMMAND NetworkTests udp)
+    add_test(NAME Network.WebSocket COMMAND NetworkTests websocket)
+    add_test(NAME Network.Lua COMMAND NetworkTests lua)
+
     add_executable(SceneSerializationTests src/Tests/Serialization/SceneSerializationTests.cpp)
     target_link_libraries(SceneSerializationTests PRIVATE HakiEngine)
     add_test(NAME Serialization.Catalog COMMAND SceneSerializationTests catalog)

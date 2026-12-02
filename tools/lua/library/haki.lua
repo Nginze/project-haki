@@ -425,6 +425,95 @@ function log.warn(...) end
 ---@param ... any
 function log.error(...) end
 
+---A UDP or WebSocket connection opened by `net.udp` / `net.websocket`. Payloads are byte strings:
+---build them with `string.pack` and read them with `string.unpack`.
+---@class HakiConnection
+local Connection = {}
+---Queues bytes for sending. Returns false if the connection is closed.
+---@param bytes string
+---@return boolean
+function Connection:send(bytes) end
+
+---Iterator over every message received since the last call: `for msg in conn:messages() do ... end`.
+---@return fun(): string?
+function Connection:messages() end
+
+---@return "connecting"|"open"|"closed"|"error" state, string reason
+function Connection:status() end
+
+---@return boolean
+function Connection:is_open() end
+
+---Closes the connection (persistent connections are also forgotten by `net.get`).
+function Connection:close() end
+
+---The persist name, or nil for a scene-scoped connection.
+---@return string?
+function Connection:name() end
+
+---@return "udp"|"websocket"
+function Connection:protocol() end
+
+---An HTTP request started by `net.http_get` / `net.http_post`. Poll `done()` in on_update.
+---@class HakiHttpRequest
+local HttpRequest = {}
+---@return boolean
+function HttpRequest:done() end
+
+---HTTP status code; 0 if the request failed before a response arrived.
+---@return integer
+function HttpRequest:status() end
+
+---@return string
+function HttpRequest:body() end
+
+---@class HakiConnectOptions
+---@field persist? string Keep the connection open across scene changes; fetch it later with `net.get(name)`.
+
+---Networking. Connections close with their scene unless opened with `{ persist = "name" }`.
+---Messages and HTTP results are delivered at the start of each tick, before on_update.
+---@class HakiNetAPI
+net = {}
+---@param host string
+---@param port integer
+---@param options HakiConnectOptions?
+---@return HakiConnection
+function net.udp(host, port, options) end
+
+---`net.websocket("wss://host/path" [, options])` or `net.websocket(host, port [, options])`.
+---@param host_or_url string
+---@param port_or_options integer|HakiConnectOptions?
+---@param options HakiConnectOptions?
+---@return HakiConnection
+function net.websocket(host_or_url, port_or_options, options) end
+
+---The open persistent connection with this name, or nil.
+---@param name string
+---@return HakiConnection?
+function net.get(name) end
+
+---@param url string
+---@return HakiHttpRequest
+function net.http_get(url) end
+
+---Sends `body` with Content-Type application/json.
+---@param url string
+---@param body string
+---@return HakiHttpRequest
+function net.http_post(url, body) end
+
+---@class HakiJsonAPI
+json = {}
+---Tables with keys 1..n become arrays; other tables become objects. vec3 encodes as [x, y, z].
+---@param value any
+---@return string
+function json.encode(value) end
+
+---JSON null decodes to nil. Raises an error on invalid JSON.
+---@param text string
+---@return any
+function json.decode(text) end
+
 ---@alias HakiScriptProperty boolean|number|string|HakiVec3
 
 ---Extend this class on entity behaviour tables. Property defaults/overrides become fields on self.
