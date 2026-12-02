@@ -121,6 +121,42 @@ target_include_directories(sol2_headers INTERFACE ${sol2_SOURCE_DIR}/include)
 target_compile_definitions(sol2_headers INTERFACE SOL_ALL_SAFETIES_ON=1 SOL_PRINT_ERRORS=0)
 target_link_libraries(sol2_headers INTERFACE lua_static)
 
+# Asio (standalone, header-only networking; the repo ships no CMake, so wrap it in a target)
+FetchContent_Declare(
+    asio
+    GIT_REPOSITORY https://github.com/chriskohlhoff/asio.git
+    GIT_TAG        asio-1-30-2
+    GIT_SHALLOW    TRUE
+)
+FetchContent_MakeAvailable(asio)
+find_package(Threads REQUIRED)
+add_library(asio_headers INTERFACE)
+target_include_directories(asio_headers INTERFACE ${asio_SOURCE_DIR}/asio/include)
+target_compile_definitions(asio_headers INTERFACE ASIO_STANDALONE ASIO_NO_DEPRECATED)
+target_link_libraries(asio_headers INTERFACE Threads::Threads)
+if(WIN32)
+    target_compile_definitions(asio_headers INTERFACE _WIN32_WINNT=0x0A00)
+    target_link_libraries(asio_headers INTERFACE ws2_32 mswsock)
+endif()
+
+# IXWebSocket (WebSocket + HTTP/HTTPS client)
+set(USE_TLS ON CACHE BOOL "Enable TLS/SSL support" FORCE)
+set(USE_ZLIB ON CACHE BOOL "Enable per-message deflate" FORCE)
+if(WIN32)
+    # Native Windows SSL (SChannel), so OpenSSL doesn't have to be installed on Windows
+    set(USE_OPEN_SSL OFF CACHE BOOL "" FORCE)
+    set(USE_SCHANNEL ON CACHE BOOL "" FORCE)
+else()
+    set(USE_OPEN_SSL ON CACHE BOOL "" FORCE)
+endif()
+FetchContent_Declare(
+    ixwebsocket
+    GIT_REPOSITORY https://github.com/machinezone/IXWebSocket.git
+    GIT_TAG        v11.4.5
+    GIT_SHALLOW    TRUE
+)
+FetchContent_MakeAvailable(ixwebsocket)
+
 
 # Build vendor libs  
 
@@ -211,6 +247,8 @@ target_link_libraries(HakiEngine
         cgltf_headers
         Jolt
         sol2_headers
+        asio_headers
+        ixwebsocket
 )
 
 if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
