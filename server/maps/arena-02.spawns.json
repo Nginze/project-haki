@@ -1,0 +1,9 @@
+{
+  "comment": "Server spawn points for arena-02, engine coordinates (metres, Y up, feet position). The arena is symmetric under a 180 degree turn about the origin, so slots alternate between the south side (beside the authored Player at z = 4) and its mirror image in the north. Player slot n uses spawns[n % count]. The server refuses to start if a spawn overlaps a solid collider.",
+  "spawns": [
+    { "index": 1, "position": [0.5, 0.03, 4.0] },
+    { "index": 2, "position": [-0.5, 0.03, -4.0] },
+    { "index": 3, "position": [1.5, 0.03, 4.0] },
+    { "index": 4, "position": [-1.5, 0.03, -4.0] }
+  ]
+}
