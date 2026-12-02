@@ -1,0 +1,5 @@
+[94m[INFO ] Physics initialized (Jolt, 7 worker thread(s))[0m
+[33m[WARN ] [lua] Arena camera needs a downward-facing primary camera above the player named	Player[0m
+[37m[DEBUG] Scene ECS: cameras=1, primary=1, directionalLights=1, pointLights=0, spotLights=0, renderables=114, skinnedRenderables=0, submittedSubmeshes=364[0m
+[37m[DEBUG] Resize: 1280 - 674[0m
+[37m[DEBUG] No resize callback[0m

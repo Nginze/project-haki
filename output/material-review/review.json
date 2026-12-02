@@ -1,0 +1,120 @@
+{
+  "textures": [
+    {
+      "material": "clay_top",
+      "source": "output/material-textures/clay_top_native_draft.png",
+      "native_size": [
+        1254,
+        1254
+      ],
+      "export_size": [
+        2048,
+        2048
+      ],
+      "upscaled": true,
+      "repeat_u": true,
+      "repeat_v": true,
+      "seam_u_max": 0,
+      "seam_v_max": 0
+    },
+    {
+      "material": "clay_side",
+      "source": "output/material-textures/clay_side_native_draft.png",
+      "native_size": [
+        1254,
+        1254
+      ],
+      "export_size": [
+        2048,
+        2048
+      ],
+      "upscaled": true,
+      "repeat_u": true,
+      "repeat_v": false,
+      "seam_u_max": 0,
+      "seam_v_max": null
+    },
+    {
+      "material": "sand",
+      "source": "output/material-textures/sand_native_draft.png",
+      "native_size": [
+        1254,
+        1254
+      ],
+      "export_size": [
+        2048,
+        2048
+      ],
+      "upscaled": true,
+      "repeat_u": true,
+      "repeat_v": true,
+      "seam_u_max": 0,
+      "seam_v_max": 0
+    },
+    {
+      "material": "water_surface",
+      "source": "output/material-textures/water_surface_native_draft.png",
+      "native_size": [
+        1254,
+        1254
+      ],
+      "export_size": [
+        2048,
+        2048
+      ],
+      "upscaled": true,
+      "repeat_u": true,
+      "repeat_v": true,
+      "seam_u_max": 0,
+      "seam_v_max": 0
+    },
+    {
+      "material": "wood",
+      "source": "output/material-textures/wood_native_draft.png",
+      "native_size": [
+        1254,
+        1254
+      ],
+      "export_size": [
+        2048,
+        2048
+      ],
+      "upscaled": true,
+      "repeat_u": true,
+      "repeat_v": true,
+      "seam_u_max": 0,
+      "seam_v_max": 0
+    }
+  ],
+  "original_hashes": {
+    "Assets/Game/Scenes/arena-02/arena-02.blend": "807f095feeac6e648b8fef6d996cfea8ae7c9980d95e080589e7b57316a9ebb2",
+    "Assets/Game/Scenes/arena-02/Models/arena.glb": "cf859747ab443c341898e115c6e08619d75e3377a2ba3b3992a80ca9a6c45785",
+    "tools/blender/kits/canyon_kit.py": "17e520ab9a7d5101cfb3b9e0d8fd59ad5802074e09cb2cf724bba30d9a09b6dd",
+    "tools/blender/kits/canyon_textures.py": "4354447e3edad0e91d12aa5923330d8bdfacdcafba342350474beca904794e7a",
+    "Assets/Game/Shared/Kits/canyon/Textures/wood_n.png": "88c2559c04d182002223d2b46be5444795595167ab032e31f09ed90e30ca5347",
+    "Assets/Game/Shared/Kits/canyon/Textures/wood.png": "b1beafef03178956c9bf8ea3bfa8a3368f5e033df36b7292a3d86f88ff7b1115",
+    "Assets/Game/Shared/Kits/canyon/Textures/rope.png": "0487bc5aa0a454043c6a3415c807642f102d9803e94b2b0ebd24eb13f3efdea4",
+    "Assets/Game/Shared/Kits/canyon/Textures/cliff_side.png": "f247047c9534fe99318da6cdb6b18f636ea8656a22863b97a9b5e44cb93ddc24",
+    "Assets/Game/Shared/Kits/canyon/Textures/wood_end.png": "efb01a383a7c0ada0ecdb6bcae015ff15dc56e9803aca12681ef7c1e2945b914",
+    "Assets/Game/Shared/Kits/canyon/Textures/water.png": "db514312ff55f438cfc982ccca489e7d12a74c56a98af2ecd7f54a907c989b07",
+    "Assets/Game/Shared/Kits/canyon/Textures/clay_side_n.png": "8570bb6de28481d546e7eb84c5fa7516d61acddf7833c70ba18e25a65af08e34",
+    "Assets/Game/Shared/Kits/canyon/Textures/grass_blade.png": "4b89437398d1483a12a7772c7cdd23049b194b207be86731fd3aa1e624e0e204",
+    "Assets/Game/Shared/Kits/canyon/Textures/cactus.png": "c53a5dec327dec6861b2a5969d8a6aa410590005c97451c8ab8d84207afb6150",
+    "Assets/Game/Shared/Kits/canyon/Textures/cliff_side_n.png": "8570bb6de28481d546e7eb84c5fa7516d61acddf7833c70ba18e25a65af08e34",
+    "Assets/Game/Shared/Kits/canyon/Textures/leaf.png": "6a0c0d00fcbfe34bc55e669af5b92028d36ffa64124430be6fd7dee572c56212",
+    "Assets/Game/Shared/Kits/canyon/Textures/clay_top.png": "26b930849119fe86e0c5f00300b45ac6ce9d5fbffcb9e449e18cf0e840fd8df4",
+    "Assets/Game/Shared/Kits/canyon/Textures/sand.png": "343c2f1719bfc1d7299f06842ea9a61cd3f80b67da71b7cf0c21f9d1c551a803",
+    "Assets/Game/Shared/Kits/canyon/Textures/clay_side.png": "0dd705171d8561848954f23e590d5f5237421dcb4c2dd1041b5bf36bfc603603",
+    "Assets/Game/Shared/Kits/canyon/Textures/clay_top_n.png": "e64e358fd442200f77c23e5050406a7e865ab15e609c2e3cc11134f4f1159818"
+  },
+  "notes": "Upscaled AI color maps; exact RGB endpoint continuity in declared repeat axes. Original assets/recipes are preserved. Study uses independent meshes/materials and an isolated runtime Project.json.",
+  "runtime_checks": {
+    "scene_count_in_glb": 1,
+    "entities": 309,
+    "component_counts_match_original": true,
+    "crate_shading_layer": "COLOR_0",
+    "engine_captures": 6,
+    "engine_log_errors": 0,
+    "barrel_covering_cap_faces_removed": 80
+  }
+}

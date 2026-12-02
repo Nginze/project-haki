@@ -1,0 +1,157 @@
+{
+  "generator": "built-in image generation",
+  "deliveryStatus": "Five 1254x1254 native drafts polished, upscaled to 2048x2048 and seam-finished. See polished-2k/ and ../material-review/. Native drafts retained. No API key used. Original kit/arena assets unchanged.",
+  "materials": [
+    {
+      "material": "clay_top",
+      "file": "clay_top_native_draft.png",
+      "colorSpace": "sRGB",
+      "type": "base_color",
+      "nativeSize": [
+        1254,
+        1254
+      ],
+      "requestedSize": [
+        2048,
+        2048
+      ],
+      "status": "Finished upscale; exact opposite-edge RGB continuity in declared repeat axes",
+      "intendedWrapU": "repeat",
+      "intendedWrapV": "repeat",
+      "coverageMetres": [
+        2,
+        2
+      ],
+      "oppositeEdgeRgbMae": {
+        "u": 1.426,
+        "v": 1.838
+      },
+      "exportFile": "polished-2k/clay_top_2k.png",
+      "exportSize": [
+        2048,
+        2048
+      ],
+      "upscaled": true
+    },
+    {
+      "material": "clay_side",
+      "file": "clay_side_native_draft.png",
+      "colorSpace": "sRGB",
+      "type": "base_color",
+      "nativeSize": [
+        1254,
+        1254
+      ],
+      "requestedSize": [
+        2048,
+        2048
+      ],
+      "status": "Finished upscale; exact opposite-edge RGB continuity in declared repeat axes",
+      "intendedWrapU": "repeat",
+      "intendedWrapV": "clamp",
+      "coverageMetres": [
+        1,
+        1
+      ],
+      "oppositeEdgeRgbMae": {
+        "u": 1.201,
+        "v": 34.709
+      },
+      "exportFile": "polished-2k/clay_side_2k.png",
+      "exportSize": [
+        2048,
+        2048
+      ],
+      "upscaled": true
+    },
+    {
+      "material": "sand",
+      "file": "sand_native_draft.png",
+      "colorSpace": "sRGB",
+      "type": "base_color",
+      "nativeSize": [
+        1254,
+        1254
+      ],
+      "requestedSize": [
+        2048,
+        2048
+      ],
+      "status": "Finished upscale; exact opposite-edge RGB continuity in declared repeat axes",
+      "intendedWrapU": "repeat",
+      "intendedWrapV": "repeat",
+      "coverageMetres": [
+        2,
+        2
+      ],
+      "oppositeEdgeRgbMae": {
+        "u": 1.591,
+        "v": 1.643
+      },
+      "exportFile": "polished-2k/sand_2k.png",
+      "exportSize": [
+        2048,
+        2048
+      ],
+      "upscaled": true
+    },
+    {
+      "material": "water_surface",
+      "file": "water_surface_native_draft.png",
+      "colorSpace": "sRGB",
+      "type": "base_color",
+      "nativeSize": [
+        1254,
+        1254
+      ],
+      "requestedSize": [
+        2048,
+        2048
+      ],
+      "status": "Finished upscale; exact opposite-edge RGB continuity in declared repeat axes",
+      "intendedWrapU": "repeat",
+      "intendedWrapV": "repeat",
+      "coverageMetres": [
+        2,
+        2
+      ],
+      "oppositeEdgeRgbMae": {
+        "u": 1.279,
+        "v": 1.334
+      },
+      "exportFile": "polished-2k/water_surface_2k.png",
+      "exportSize": [
+        2048,
+        2048
+      ],
+      "upscaled": true
+    },
+    {
+      "material": "wood",
+      "file": "wood_native_draft.png",
+      "exportFile": "polished-2k/wood_2k.png",
+      "nativeSize": [
+        1254,
+        1254
+      ],
+      "exportSize": [
+        2048,
+        2048
+      ],
+      "upscaled": true,
+      "intendedWrapU": "repeat",
+      "intendedWrapV": "repeat",
+      "colorSpace": "sRGB",
+      "type": "base_color"
+    }
+  ],
+  "integration": {
+    "wallBevels": "In canyon_kit.py clay_mass uses material split normal.z>0.82, while uv_world top projection starts at abs(normal.z)>0.7. A bevel with normal.z=0.75 can receive the side texture with top-projected UVs. Align material/projection classification before blaming texture resolution.",
+    "sideProfile": "Map image top to wall top; repeat U, clamp V. Do not wrap the brown bottom into the coral top. Keep rounded cap material color continuous with the side cap band.",
+    "water": "This image is an XY-repeating open-water color map, not the current 256x4 shoreline strip. Current water UVs use (distance_to_shore,0.5); replace surface UVs with world XY coordinates. Retain shore distance separately for a soft edge blend. The explicit lip/lip_side materials currently generate the brown trim; review those colors and geometry rather than expecting this image to remove them.",
+    "normals": "Disable the old procedural normal maps for the initial new-color comparison. They do not describe these generated color designs. Do not synthesize normals directly from color brightness.",
+    "ground": "Arena ground uses a unique baked Source/ground_color.png. Apply the new tiling sand to its base before reapplying deliberate broad map variation/contact darkening; replacing an unused kit sand file alone will not change the arena ground.",
+    "grass": "The current grass recipe has a low root-mass mesh and strongly camera-biased blades. Texture replacement cannot fix its silhouette or eliminate the blocklike root mass. Rework the mesh separately; no paid model generation has been invoked."
+  },
+  "review": "../material-review/README.md"
+}
