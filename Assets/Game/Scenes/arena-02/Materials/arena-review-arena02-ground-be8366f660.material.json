@@ -46,7 +46,7 @@
     },
     "RoughnessFactor": {
       "type": "float",
-      "value": 0.800000011920929
+      "value": 0.949999988079071
     },
     "UseMetallicRoughnessTexture": {
       "type": "int",
@@ -54,7 +54,7 @@
     },
     "UseNormalTexture": {
       "type": "int",
-      "value": 1
+      "value": 0
     },
     "NormalScale": {
       "type": "float",
@@ -122,11 +122,7 @@
     },
     "BaseColorTexture": {
       "type": "texture2D",
-      "value": "arena-02.texture.arena.wood-srgb-49f9672e9b"
-    },
-    "NormalTexture": {
-      "type": "texture2D",
-      "value": "arena-02.texture.arena.wood-n-linear-8802b314cc"
+      "value": "arena-02.texture.arena.arena-ground-baked-srgb-b7937ce33b"
     }
   }
 }

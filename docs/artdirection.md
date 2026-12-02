@@ -67,6 +67,10 @@ Quiet does not mean flat, grey, or lifeless. Keep warm light, controlled saturat
 - Sand needs restrained surface-tone variation, sparse small ground accents, and a subtle larger tonal change across the map, as in the gameplay references. Avoid conspicuous brush strokes or swirled painted paths. Wood needs readable plank divisions; stone/clay needs solid planes, subtle surface marks, and shallow side-layer variation. Material detail must read as part of a 3D game surface at gameplay distance.
 - Repeating floor and wall textures must be **flat-lit**. Do not paint a directional cast shadow into a repeatable tile: rotation and repetition would make the light disagree.
 - Keep gaps between stones/planks shallow and close in value to the adjacent material. Avoid a dark outline around every piece.
+- Rounded wall caps and water banks must meet their side faces cleanly. Keep material assignment and UV projection consistent across bevels; avoid dark trim caused by sampling another surface or wrapping the bottom of a texture onto its top.
+- Water banks use a soft warm sand/clay transition, with the lighter shoreline swatch on top. Avoid a dark brown outline around each pool. Wooden props and metal bands get restrained upper-edge highlights, using the palette's iron edge swatch.
+- Wooden props need a clear hierarchy: slightly lighter tops and bevels, darker inset panels and lid recesses, and a restrained highlight on the upper edge of metal bands. Let the modeled recesses and soft local shading describe the form; do not outline every plank in black.
+- A hollow barrel rim must be an open ring, so its recessed lid boards remain visible. Do not leave disk caps across the opening when building the rim from a lathe profile.
 - Use at most **two authored material maps:** color and normal. Flat-color pieces do not need an unnecessary normal map. Use constant roughness/metalness values rather than roughness or metalness maps.
 - Build a normal map from the designed pieces and their rounded edges. Separate the planks or stones first; do not turn every bright brush mark into a bump. Do not rely on an image-generated normal or raw brightness-to-height conversion.
 - One-off signs/emblems should have no text, a transparent background, and a silhouette that survives the gameplay camera.
@@ -131,6 +135,14 @@ Use **Haki Orbs** as the working pickup name. Breakable **Haki Caches** drop the
 - Show intact, visibly damaged, and broken/debris states with matching construction and a readable orb pickup. Keep gameplay collision simple and separate from the debris visuals.
 - The pickup is a compact violet sphere with a bright core and a restrained energy accent, readable without its glow. It must look different from team markers and must not be a copied green power cube.
 - Show the orb's unlit solid shape as well as its lit gameplay appearance, so a modeling tool can reconstruct geometry without treating the effect as a hard shell.
+
+### Elastic brawler: character concept
+
+The current character concept uses a Luffy-inspired open, long-sleeved post-timeskip shirt silhouette in deep violet, cuffed denim shorts, a warm gold sash and simple sandals. Keep the face, hair and detailing original. Use the benchmark's compact 3D proportions, oversized head and fists, simple painted materials and soft local shading. Character colors are recorded under `characters.elastic_brawler` in `palette.json`.
+
+Supply matching front, side, back and three-quarter reference views, with a separate clean, effects-free neutral A-pose image for image-to-3D modeling. Stretch punches extend a connected arm from the body; the grounded fighter and oversized fist stay readable. Armament coats the attacking fist, with a short transition at the wrist, rather than recoloring the shirt or the whole body. These are concept targets; the model and deformation setup are separate work.
+
+**Current model review:** The user-supplied Tripo parts in `output/characters/3d` are assembled separately in `output/characters/elastic-brawler/model/elastic-brawler-polished.blend`, with a matching GLB and preview renders. The candidate uses one skinned mesh, six material slots, the supplied 65-bone skeleton and a 1.8 m scale. Clothing is fitted to an A-pose, with hidden skin removed inside sleeves; source files are preserved. This is awaiting visual review. Gameplay clips, elastic deformation and Haki shaders are still separate work.
 
 ### Armament Haki: fighter-specific coating
 
@@ -222,6 +234,7 @@ As reviewed on **24 November 2026**. Canyon kit v2 is modelled from the kit shee
 | Palette | Kit and arena generators read `palette.json` roles, including the added `rock`, `iron`, `bone` and `water.shore` roles. Painted textures come from `tools/blender/kits/canyon_textures.py`, and baked darkening respects `minBakedBrightness`. The engine does not load the palette or tint at runtime yet. |
 | Shading | glTF PBR with cascaded shadows, environment lighting, bloom, FXAA and an optional Khronos PBR Neutral tonemapper (`rendering.tonemapper`), which keeps authored colours. arena-02 currently uses a warm-neutral ambient to match the concept, which departs from section 5's blue-purple shade, so section 5 needs review. SSAO is off because the baked ground map carries contact shading. Two-tone shading is still only a target. |
 | Texture filtering | Texture mipmap support exists; maximum supported anisotropic filtering still needs integration. |
+| Canyon material polish | Approved for arena-02 on 25 November 2026: upscaled 2K color maps, corrected wall/water UVs, softer banks, local wood shading in `COLOR_0`, and open barrel rims. Authoring maps live in the scene's `Source` folder; the arena recipe reapplies the finish after rebuilds. Character, layout, physics, camera and gameplay settings are preserved. Foliage geometry is unchanged. The earlier `output/material-review` package is an archived comparison. |
 | Look-dev tooling | Add repeatable gameplay captures and a plain-vs-styled switch as implementation work. |
 
 Keep this status short and update it as the work lands. Do not create another art-direction folder, competing style README, or approval report to record the next decision.

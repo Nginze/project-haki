@@ -45,7 +45,8 @@
       "shore": "#8FD3EE"
     },
     "shoreline": {
-      "base": "#B97955",
+      "base": "#D9875C",
+      "highlight": "#EB9C6E",
       "shade": "#905C49"
     },
     "rope": {
@@ -74,11 +75,25 @@
     },
     "iron": {
       "base": "#5C6275",
-      "highlight": "#868DA3"
+      "highlight": "#868DA3",
+      "edge": "#A6B5C2"
     },
     "bone": {
       "base": "#EFE6D6",
       "shade": "#C9BBA8"
+    }
+  },
+  "characters": {
+    "elastic_brawler": {
+      "shirt": "#7042A0",
+      "shirt_highlight": "#9569BE",
+      "denim": "#37628B",
+      "denim_cuff": "#C8D2D3",
+      "sash": "#E8B367",
+      "hair": "#292434",
+      "skin": "#DDA073",
+      "skin_highlight": "#EFBC8E",
+      "sandals": "#755038"
     }
   },
   "teams": {

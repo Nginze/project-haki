@@ -14,15 +14,15 @@
     "BaseColorFactor": {
       "type": "vec4",
       "value": [
-        0.48514994978904724,
-        0.19120168685913086,
-        0.09084171056747437,
+        1.0,
+        1.0,
+        1.0,
         1.0
       ]
     },
     "UseBaseColorTexture": {
       "type": "int",
-      "value": 0
+      "value": 1
     },
     "PbrWorkflow": {
       "type": "int",
@@ -46,7 +46,7 @@
     },
     "RoughnessFactor": {
       "type": "float",
-      "value": 0.8500000238418579
+      "value": 0.800000011920929
     },
     "UseMetallicRoughnessTexture": {
       "type": "int",
@@ -119,6 +119,10 @@
     "Ior": {
       "type": "float",
       "value": 1.5
+    },
+    "BaseColorTexture": {
+      "type": "texture2D",
+      "value": "arena-02.texture.arena.wood-light-2k-srgb-009a67869a"
     }
   }
 }

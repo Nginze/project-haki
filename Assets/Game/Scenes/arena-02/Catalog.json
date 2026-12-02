@@ -24,141 +24,6 @@
       "skeleton": "arena-02.skeleton.arena.skin-0.node-94"
     },
     {
-      "id": "arena-02.material.arena.arena02-ground-2c5b50e388",
-      "type": "material",
-      "source": "Materials/arena-arena02-ground-2c5b50e388.material.json"
-    },
-    {
-      "id": "arena-02.material.arena.canyon-bone-dark-58a6a97520",
-      "type": "material",
-      "source": "Materials/arena-canyon-bone-dark-58a6a97520.material.json"
-    },
-    {
-      "id": "arena-02.material.arena.canyon-bone-e4599beef6",
-      "type": "material",
-      "source": "Materials/arena-canyon-bone-e4599beef6.material.json"
-    },
-    {
-      "id": "arena-02.material.arena.canyon-cactus-02b8cb522d",
-      "type": "material",
-      "source": "Materials/arena-canyon-cactus-02b8cb522d.material.json"
-    },
-    {
-      "id": "arena-02.material.arena.canyon-clay-side-ae6f17d548",
-      "type": "material",
-      "source": "Materials/arena-canyon-clay-side-ae6f17d548.material.json"
-    },
-    {
-      "id": "arena-02.material.arena.canyon-clay-top-ba6710bc98",
-      "type": "material",
-      "source": "Materials/arena-canyon-clay-top-ba6710bc98.material.json"
-    },
-    {
-      "id": "arena-02.material.arena.canyon-cliff-side-e299c685b4",
-      "type": "material",
-      "source": "Materials/arena-canyon-cliff-side-e299c685b4.material.json"
-    },
-    {
-      "id": "arena-02.material.arena.canyon-grass-7aa2402d57",
-      "type": "material",
-      "source": "Materials/arena-canyon-grass-7aa2402d57.material.json"
-    },
-    {
-      "id": "arena-02.material.arena.canyon-haki-band-d1aaf32b54",
-      "type": "material",
-      "source": "Materials/arena-canyon-haki-band-d1aaf32b54.material.json"
-    },
-    {
-      "id": "arena-02.material.arena.canyon-haki-core-a71a4b430c",
-      "type": "material",
-      "source": "Materials/arena-canyon-haki-core-a71a4b430c.material.json"
-    },
-    {
-      "id": "arena-02.material.arena.canyon-haki-ring-b737edecbc",
-      "type": "material",
-      "source": "Materials/arena-canyon-haki-ring-b737edecbc.material.json"
-    },
-    {
-      "id": "arena-02.material.arena.canyon-haki-violet-bb9829e1c0",
-      "type": "material",
-      "source": "Materials/arena-canyon-haki-violet-bb9829e1c0.material.json"
-    },
-    {
-      "id": "arena-02.material.arena.canyon-iron-b3da6cde30",
-      "type": "material",
-      "source": "Materials/arena-canyon-iron-b3da6cde30.material.json"
-    },
-    {
-      "id": "arena-02.material.arena.canyon-leaf-530b88266b",
-      "type": "material",
-      "source": "Materials/arena-canyon-leaf-530b88266b.material.json"
-    },
-    {
-      "id": "arena-02.material.arena.canyon-lip-8aa7fbb9af",
-      "type": "material",
-      "source": "Materials/arena-canyon-lip-8aa7fbb9af.material.json"
-    },
-    {
-      "id": "arena-02.material.arena.canyon-lip-side-cce3f62e1f",
-      "type": "material",
-      "source": "Materials/arena-canyon-lip-side-cce3f62e1f.material.json"
-    },
-    {
-      "id": "arena-02.material.arena.canyon-petal-8936836349",
-      "type": "material",
-      "source": "Materials/arena-canyon-petal-8936836349.material.json"
-    },
-    {
-      "id": "arena-02.material.arena.canyon-pollen-cab9e09b8b",
-      "type": "material",
-      "source": "Materials/arena-canyon-pollen-cab9e09b8b.material.json"
-    },
-    {
-      "id": "arena-02.material.arena.canyon-rock-b3700ede30",
-      "type": "material",
-      "source": "Materials/arena-canyon-rock-b3700ede30.material.json"
-    },
-    {
-      "id": "arena-02.material.arena.canyon-rock-coral-24398a72bc",
-      "type": "material",
-      "source": "Materials/arena-canyon-rock-coral-24398a72bc.material.json"
-    },
-    {
-      "id": "arena-02.material.arena.canyon-rope-9c23f6ff0b",
-      "type": "material",
-      "source": "Materials/arena-canyon-rope-9c23f6ff0b.material.json"
-    },
-    {
-      "id": "arena-02.material.arena.canyon-stem-3accb00ea2",
-      "type": "material",
-      "source": "Materials/arena-canyon-stem-3accb00ea2.material.json"
-    },
-    {
-      "id": "arena-02.material.arena.canyon-stone-tile-52a10f6dca",
-      "type": "material",
-      "source": "Materials/arena-canyon-stone-tile-52a10f6dca.material.json"
-    },
-    {
-      "id": "arena-02.material.arena.canyon-thorn-3f1f6695d8",
-      "type": "material",
-      "source": "Materials/arena-canyon-thorn-3f1f6695d8.material.json"
-    },
-    {
-      "id": "arena-02.material.arena.canyon-water-84adf437df",
-      "type": "material",
-      "source": "Materials/arena-canyon-water-84adf437df.material.json"
-    },
-    {
-      "id": "arena-02.material.arena.canyon-wood-939e378a47",
-      "type": "material",
-      "source": "Materials/arena-canyon-wood-939e378a47.material.json"
-    },
-    {
-      "id": "arena-02.material.arena.canyon-wood-end-94d0dff32a",
-      "type": "material",
-      "source": "Materials/arena-canyon-wood-end-94d0dff32a.material.json"
-    },
-    {
       "id": "arena-02.material.arena.elasticbrawler-belt-220f7abec5",
       "type": "material",
       "source": "Materials/arena-elasticbrawler-belt-220f7abec5.material.json"
@@ -189,106 +54,149 @@
       "source": "Materials/arena-elasticbrawler-shorts-a46e85d342.material.json"
     },
     {
-      "id": "arena-02.mesh.arena.arena-mesa-00-001",
-      "type": "mesh",
-      "source": "Models/arena.glb",
-      "mesh": "arena_mesa_00.001"
+      "id": "arena-02.material.arena.review-arena02-ground-be8366f660",
+      "type": "material",
+      "source": "Materials/arena-review-arena02-ground-be8366f660.material.json"
     },
     {
-      "id": "arena-02.mesh.arena.arena-mesa-01-001",
-      "type": "mesh",
-      "source": "Models/arena.glb",
-      "mesh": "arena_mesa_01.001"
+      "id": "arena-02.material.arena.review-bone-dark-58a6a97520",
+      "type": "material",
+      "source": "Materials/arena-review-bone-dark-58a6a97520.material.json"
     },
     {
-      "id": "arena-02.mesh.arena.arena-mesa-02-001",
-      "type": "mesh",
-      "source": "Models/arena.glb",
-      "mesh": "arena_mesa_02.001"
+      "id": "arena-02.material.arena.review-bone-e4599beef6",
+      "type": "material",
+      "source": "Materials/arena-review-bone-e4599beef6.material.json"
     },
     {
-      "id": "arena-02.mesh.arena.arena-mesa-03-001",
-      "type": "mesh",
-      "source": "Models/arena.glb",
-      "mesh": "arena_mesa_03.001"
+      "id": "arena-02.material.arena.review-cactus-02b8cb522d",
+      "type": "material",
+      "source": "Materials/arena-review-cactus-02b8cb522d.material.json"
     },
     {
-      "id": "arena-02.mesh.arena.arena-wall-00",
-      "type": "mesh",
-      "source": "Models/arena.glb",
-      "mesh": "arena_wall_00"
+      "id": "arena-02.material.arena.review-clay-side-cfe11156c0",
+      "type": "material",
+      "source": "Materials/arena-review-clay-side-cfe11156c0.material.json"
     },
     {
-      "id": "arena-02.mesh.arena.arena-wall-01",
-      "type": "mesh",
-      "source": "Models/arena.glb",
-      "mesh": "arena_wall_01"
+      "id": "arena-02.material.arena.review-clay-top-96fbc320fa",
+      "type": "material",
+      "source": "Materials/arena-review-clay-top-96fbc320fa.material.json"
     },
     {
-      "id": "arena-02.mesh.arena.arena-wall-02",
-      "type": "mesh",
-      "source": "Models/arena.glb",
-      "mesh": "arena_wall_02"
+      "id": "arena-02.material.arena.review-cliff-side-e299c685b4",
+      "type": "material",
+      "source": "Materials/arena-review-cliff-side-e299c685b4.material.json"
     },
     {
-      "id": "arena-02.mesh.arena.arena-wall-03",
-      "type": "mesh",
-      "source": "Models/arena.glb",
-      "mesh": "arena_wall_03"
+      "id": "arena-02.material.arena.review-grass-7aa2402d57",
+      "type": "material",
+      "source": "Materials/arena-review-grass-7aa2402d57.material.json"
     },
     {
-      "id": "arena-02.mesh.arena.arena-wall-04",
-      "type": "mesh",
-      "source": "Models/arena.glb",
-      "mesh": "arena_wall_04"
+      "id": "arena-02.material.arena.review-haki-band-d1aaf32b54",
+      "type": "material",
+      "source": "Materials/arena-review-haki-band-d1aaf32b54.material.json"
     },
     {
-      "id": "arena-02.mesh.arena.arena-wall-05",
-      "type": "mesh",
-      "source": "Models/arena.glb",
-      "mesh": "arena_wall_05"
+      "id": "arena-02.material.arena.review-haki-core-a71a4b430c",
+      "type": "material",
+      "source": "Materials/arena-review-haki-core-a71a4b430c.material.json"
     },
     {
-      "id": "arena-02.mesh.arena.arena-wall-06",
-      "type": "mesh",
-      "source": "Models/arena.glb",
-      "mesh": "arena_wall_06"
+      "id": "arena-02.material.arena.review-haki-ring-b737edecbc",
+      "type": "material",
+      "source": "Materials/arena-review-haki-ring-b737edecbc.material.json"
     },
     {
-      "id": "arena-02.mesh.arena.arena-wall-07",
-      "type": "mesh",
-      "source": "Models/arena.glb",
-      "mesh": "arena_wall_07"
+      "id": "arena-02.material.arena.review-haki-violet-bb9829e1c0",
+      "type": "material",
+      "source": "Materials/arena-review-haki-violet-bb9829e1c0.material.json"
     },
     {
-      "id": "arena-02.mesh.arena.arena02-ground",
-      "type": "mesh",
-      "source": "Models/arena.glb",
-      "mesh": "Arena02_Ground"
+      "id": "arena-02.material.arena.review-iron-b3da6cde30",
+      "type": "material",
+      "source": "Materials/arena-review-iron-b3da6cde30.material.json"
     },
     {
-      "id": "arena-02.mesh.arena.barrel",
-      "type": "mesh",
-      "source": "Models/arena.glb",
-      "mesh": "barrel"
+      "id": "arena-02.material.arena.review-iron-edge-f3ba4ec816",
+      "type": "material",
+      "source": "Materials/arena-review-iron-edge-f3ba4ec816.material.json"
     },
     {
-      "id": "arena-02.mesh.arena.bone-pile",
-      "type": "mesh",
-      "source": "Models/arena.glb",
-      "mesh": "bone_pile"
+      "id": "arena-02.material.arena.review-leaf-530b88266b",
+      "type": "material",
+      "source": "Materials/arena-review-leaf-530b88266b.material.json"
     },
     {
-      "id": "arena-02.mesh.arena.cactus-flower",
-      "type": "mesh",
-      "source": "Models/arena.glb",
-      "mesh": "cactus_flower"
+      "id": "arena-02.material.arena.review-lip-f9e238fcf2",
+      "type": "material",
+      "source": "Materials/arena-review-lip-f9e238fcf2.material.json"
     },
     {
-      "id": "arena-02.mesh.arena.crate",
-      "type": "mesh",
-      "source": "Models/arena.glb",
-      "mesh": "crate"
+      "id": "arena-02.material.arena.review-lip-side-9f36d77d29",
+      "type": "material",
+      "source": "Materials/arena-review-lip-side-9f36d77d29.material.json"
+    },
+    {
+      "id": "arena-02.material.arena.review-petal-8936836349",
+      "type": "material",
+      "source": "Materials/arena-review-petal-8936836349.material.json"
+    },
+    {
+      "id": "arena-02.material.arena.review-pollen-cab9e09b8b",
+      "type": "material",
+      "source": "Materials/arena-review-pollen-cab9e09b8b.material.json"
+    },
+    {
+      "id": "arena-02.material.arena.review-rock-b3700ede30",
+      "type": "material",
+      "source": "Materials/arena-review-rock-b3700ede30.material.json"
+    },
+    {
+      "id": "arena-02.material.arena.review-rock-coral-24398a72bc",
+      "type": "material",
+      "source": "Materials/arena-review-rock-coral-24398a72bc.material.json"
+    },
+    {
+      "id": "arena-02.material.arena.review-rope-9c23f6ff0b",
+      "type": "material",
+      "source": "Materials/arena-review-rope-9c23f6ff0b.material.json"
+    },
+    {
+      "id": "arena-02.material.arena.review-stem-3accb00ea2",
+      "type": "material",
+      "source": "Materials/arena-review-stem-3accb00ea2.material.json"
+    },
+    {
+      "id": "arena-02.material.arena.review-stone-tile-52a10f6dca",
+      "type": "material",
+      "source": "Materials/arena-review-stone-tile-52a10f6dca.material.json"
+    },
+    {
+      "id": "arena-02.material.arena.review-thorn-3f1f6695d8",
+      "type": "material",
+      "source": "Materials/arena-review-thorn-3f1f6695d8.material.json"
+    },
+    {
+      "id": "arena-02.material.arena.review-water-a62f8525b2",
+      "type": "material",
+      "source": "Materials/arena-review-water-a62f8525b2.material.json"
+    },
+    {
+      "id": "arena-02.material.arena.review-wood-3ee24b8118",
+      "type": "material",
+      "source": "Materials/arena-review-wood-3ee24b8118.material.json"
+    },
+    {
+      "id": "arena-02.material.arena.review-wood-end-94d0dff32a",
+      "type": "material",
+      "source": "Materials/arena-review-wood-end-94d0dff32a.material.json"
+    },
+    {
+      "id": "arena-02.material.arena.review-wood-light-0ab3a02cd1",
+      "type": "material",
+      "source": "Materials/arena-review-wood-light-0ab3a02cd1.material.json"
     },
     {
       "id": "arena-02.mesh.arena.elasticbrawler-mesh-003",
@@ -304,478 +212,580 @@
       "node": "#94"
     },
     {
-      "id": "arena-02.mesh.arena.fencechunk-0-1",
+      "id": "arena-02.mesh.arena.review-arena-mesa-00-001",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "FenceChunk_0_1"
+      "mesh": "Review_arena_mesa_00.001"
     },
     {
-      "id": "arena-02.mesh.arena.fencechunk-1-1",
+      "id": "arena-02.mesh.arena.review-arena-mesa-01-001",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "FenceChunk_1_1"
+      "mesh": "Review_arena_mesa_01.001"
     },
     {
-      "id": "arena-02.mesh.arena.fencechunk-1-1-2",
+      "id": "arena-02.mesh.arena.review-arena-mesa-02-001",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "FenceChunk_-1_1"
+      "mesh": "Review_arena_mesa_02.001"
     },
     {
-      "id": "arena-02.mesh.arena.fencechunk-2-0",
+      "id": "arena-02.mesh.arena.review-arena-mesa-03-001",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "FenceChunk_-2_0"
+      "mesh": "Review_arena_mesa_03.001"
     },
     {
-      "id": "arena-02.mesh.arena.fencechunk-2-1",
+      "id": "arena-02.mesh.arena.review-arena-wall-00",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "FenceChunk_-2_-1"
+      "mesh": "Review_arena_wall_00"
     },
     {
-      "id": "arena-02.mesh.arena.fencechunk-2-3",
+      "id": "arena-02.mesh.arena.review-arena-wall-01",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "FenceChunk_2_-3"
+      "mesh": "Review_arena_wall_01"
     },
     {
-      "id": "arena-02.mesh.arena.fencechunk-3-0",
+      "id": "arena-02.mesh.arena.review-arena-wall-02",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "FenceChunk_3_0"
+      "mesh": "Review_arena_wall_02"
     },
     {
-      "id": "arena-02.mesh.arena.fencechunk-3-1",
+      "id": "arena-02.mesh.arena.review-arena-wall-03",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "FenceChunk_-3_-1"
+      "mesh": "Review_arena_wall_03"
     },
     {
-      "id": "arena-02.mesh.arena.grasschunk-0-1",
+      "id": "arena-02.mesh.arena.review-arena-wall-04",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "GrassChunk_0_1"
+      "mesh": "Review_arena_wall_04"
     },
     {
-      "id": "arena-02.mesh.arena.grasschunk-0-1-2",
+      "id": "arena-02.mesh.arena.review-arena-wall-05",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "GrassChunk_0_-1"
+      "mesh": "Review_arena_wall_05"
     },
     {
-      "id": "arena-02.mesh.arena.grasschunk-1-0",
+      "id": "arena-02.mesh.arena.review-arena-wall-06",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "GrassChunk_1_0"
+      "mesh": "Review_arena_wall_06"
     },
     {
-      "id": "arena-02.mesh.arena.grasschunk-1-0-2",
+      "id": "arena-02.mesh.arena.review-arena-wall-07",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "GrassChunk_-1_0"
+      "mesh": "Review_arena_wall_07"
     },
     {
-      "id": "arena-02.mesh.arena.grasschunk-1-1",
+      "id": "arena-02.mesh.arena.review-arena02-ground",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "GrassChunk_1_-1"
+      "mesh": "Review_Arena02_Ground"
     },
     {
-      "id": "arena-02.mesh.arena.grasschunk-1-2",
+      "id": "arena-02.mesh.arena.review-barrel",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "GrassChunk_-1_-2"
+      "mesh": "Review_barrel"
     },
     {
-      "id": "arena-02.mesh.arena.grasschunk-2-0",
+      "id": "arena-02.mesh.arena.review-bone-pile",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "GrassChunk_-2_0"
+      "mesh": "Review_bone_pile"
     },
     {
-      "id": "arena-02.mesh.arena.grasschunk-2-1",
+      "id": "arena-02.mesh.arena.review-cactus-flower",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "GrassChunk_-2_-1"
+      "mesh": "Review_cactus_flower"
     },
     {
-      "id": "arena-02.mesh.arena.haki-cache",
+      "id": "arena-02.mesh.arena.review-crate",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "haki_cache"
+      "mesh": "Review_crate"
     },
     {
-      "id": "arena-02.mesh.arena.outskirtschunk-0-1",
+      "id": "arena-02.mesh.arena.review-fencechunk-0-1",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "OutskirtsChunk_0_1"
+      "mesh": "Review_FenceChunk_0_1"
     },
     {
-      "id": "arena-02.mesh.arena.outskirtschunk-0-2",
+      "id": "arena-02.mesh.arena.review-fencechunk-1-1",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "OutskirtsChunk_0_2"
+      "mesh": "Review_FenceChunk_1_1"
     },
     {
-      "id": "arena-02.mesh.arena.outskirtschunk-0-2-2",
+      "id": "arena-02.mesh.arena.review-fencechunk-1-1-2",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "OutskirtsChunk_0_-2"
+      "mesh": "Review_FenceChunk_-1_1"
     },
     {
-      "id": "arena-02.mesh.arena.outskirtschunk-0-3",
+      "id": "arena-02.mesh.arena.review-fencechunk-2-0",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "OutskirtsChunk_0_-3"
+      "mesh": "Review_FenceChunk_-2_0"
     },
     {
-      "id": "arena-02.mesh.arena.outskirtschunk-1-0",
+      "id": "arena-02.mesh.arena.review-fencechunk-2-1",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "OutskirtsChunk_1_0"
+      "mesh": "Review_FenceChunk_-2_-1"
     },
     {
-      "id": "arena-02.mesh.arena.outskirtschunk-1-1",
+      "id": "arena-02.mesh.arena.review-fencechunk-2-3",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "OutskirtsChunk_1_1"
+      "mesh": "Review_FenceChunk_2_-3"
     },
     {
-      "id": "arena-02.mesh.arena.outskirtschunk-1-1-2",
+      "id": "arena-02.mesh.arena.review-fencechunk-3-0",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "OutskirtsChunk_1_-1"
+      "mesh": "Review_FenceChunk_3_0"
     },
     {
-      "id": "arena-02.mesh.arena.outskirtschunk-1-1-3",
+      "id": "arena-02.mesh.arena.review-fencechunk-3-1",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "OutskirtsChunk_-1_1"
+      "mesh": "Review_FenceChunk_-3_-1"
     },
     {
-      "id": "arena-02.mesh.arena.outskirtschunk-1-2",
+      "id": "arena-02.mesh.arena.review-grasschunk-0-1",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "OutskirtsChunk_1_2"
+      "mesh": "Review_GrassChunk_0_1"
     },
     {
-      "id": "arena-02.mesh.arena.outskirtschunk-1-2-2",
+      "id": "arena-02.mesh.arena.review-grasschunk-0-1-2",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "OutskirtsChunk_-1_2"
+      "mesh": "Review_GrassChunk_0_-1"
     },
     {
-      "id": "arena-02.mesh.arena.outskirtschunk-1-2-3",
+      "id": "arena-02.mesh.arena.review-grasschunk-1-0",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "OutskirtsChunk_-1_-2"
+      "mesh": "Review_GrassChunk_1_0"
     },
     {
-      "id": "arena-02.mesh.arena.outskirtschunk-1-3",
+      "id": "arena-02.mesh.arena.review-grasschunk-1-0-2",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "OutskirtsChunk_1_-3"
+      "mesh": "Review_GrassChunk_-1_0"
     },
     {
-      "id": "arena-02.mesh.arena.outskirtschunk-1-3-2",
+      "id": "arena-02.mesh.arena.review-grasschunk-1-1",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "OutskirtsChunk_-1_-3"
+      "mesh": "Review_GrassChunk_1_-1"
     },
     {
-      "id": "arena-02.mesh.arena.outskirtschunk-2-0",
+      "id": "arena-02.mesh.arena.review-grasschunk-1-2",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "OutskirtsChunk_2_0"
+      "mesh": "Review_GrassChunk_-1_-2"
     },
     {
-      "id": "arena-02.mesh.arena.outskirtschunk-2-1",
+      "id": "arena-02.mesh.arena.review-grasschunk-2-0",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "OutskirtsChunk_2_1"
+      "mesh": "Review_GrassChunk_-2_0"
     },
     {
-      "id": "arena-02.mesh.arena.outskirtschunk-2-1-2",
+      "id": "arena-02.mesh.arena.review-grasschunk-2-1",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "OutskirtsChunk_2_-1"
+      "mesh": "Review_GrassChunk_-2_-1"
     },
     {
-      "id": "arena-02.mesh.arena.outskirtschunk-2-2",
+      "id": "arena-02.mesh.arena.review-haki-cache",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "OutskirtsChunk_2_2"
+      "mesh": "Review_haki_cache"
     },
     {
-      "id": "arena-02.mesh.arena.outskirtschunk-2-2-2",
+      "id": "arena-02.mesh.arena.review-outskirtschunk-0-1",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "OutskirtsChunk_2_-2"
+      "mesh": "Review_OutskirtsChunk_0_1"
     },
     {
-      "id": "arena-02.mesh.arena.outskirtschunk-2-2-3",
+      "id": "arena-02.mesh.arena.review-outskirtschunk-0-2",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "OutskirtsChunk_-2_2"
+      "mesh": "Review_OutskirtsChunk_0_2"
     },
     {
-      "id": "arena-02.mesh.arena.outskirtschunk-2-2-4",
+      "id": "arena-02.mesh.arena.review-outskirtschunk-0-2-2",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "OutskirtsChunk_-2_-2"
+      "mesh": "Review_OutskirtsChunk_0_-2"
     },
     {
-      "id": "arena-02.mesh.arena.outskirtschunk-2-3",
+      "id": "arena-02.mesh.arena.review-outskirtschunk-0-3",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "OutskirtsChunk_2_-3"
+      "mesh": "Review_OutskirtsChunk_0_-3"
     },
     {
-      "id": "arena-02.mesh.arena.outskirtschunk-2-3-2",
+      "id": "arena-02.mesh.arena.review-outskirtschunk-1-0",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "OutskirtsChunk_-2_-3"
+      "mesh": "Review_OutskirtsChunk_1_0"
     },
     {
-      "id": "arena-02.mesh.arena.outskirtschunk-3-0",
+      "id": "arena-02.mesh.arena.review-outskirtschunk-1-1",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "OutskirtsChunk_3_0"
+      "mesh": "Review_OutskirtsChunk_1_1"
     },
     {
-      "id": "arena-02.mesh.arena.outskirtschunk-3-0-2",
+      "id": "arena-02.mesh.arena.review-outskirtschunk-1-1-2",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "OutskirtsChunk_-3_0"
+      "mesh": "Review_OutskirtsChunk_1_-1"
     },
     {
-      "id": "arena-02.mesh.arena.outskirtschunk-3-1",
+      "id": "arena-02.mesh.arena.review-outskirtschunk-1-1-3",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "OutskirtsChunk_3_1"
+      "mesh": "Review_OutskirtsChunk_-1_1"
     },
     {
-      "id": "arena-02.mesh.arena.outskirtschunk-3-1-2",
+      "id": "arena-02.mesh.arena.review-outskirtschunk-1-2",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "OutskirtsChunk_3_-1"
+      "mesh": "Review_OutskirtsChunk_1_2"
     },
     {
-      "id": "arena-02.mesh.arena.outskirtschunk-3-1-3",
+      "id": "arena-02.mesh.arena.review-outskirtschunk-1-2-2",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "OutskirtsChunk_-3_1"
+      "mesh": "Review_OutskirtsChunk_-1_2"
     },
     {
-      "id": "arena-02.mesh.arena.outskirtschunk-3-1-4",
+      "id": "arena-02.mesh.arena.review-outskirtschunk-1-2-3",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "OutskirtsChunk_-3_-1"
+      "mesh": "Review_OutskirtsChunk_-1_-2"
     },
     {
-      "id": "arena-02.mesh.arena.outskirtschunk-3-2",
+      "id": "arena-02.mesh.arena.review-outskirtschunk-1-3",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "OutskirtsChunk_3_2"
+      "mesh": "Review_OutskirtsChunk_1_-3"
     },
     {
-      "id": "arena-02.mesh.arena.outskirtschunk-3-2-2",
+      "id": "arena-02.mesh.arena.review-outskirtschunk-1-3-2",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "OutskirtsChunk_3_-2"
+      "mesh": "Review_OutskirtsChunk_-1_-3"
     },
     {
-      "id": "arena-02.mesh.arena.outskirtschunk-3-2-3",
+      "id": "arena-02.mesh.arena.review-outskirtschunk-2-0",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "OutskirtsChunk_-3_2"
+      "mesh": "Review_OutskirtsChunk_2_0"
     },
     {
-      "id": "arena-02.mesh.arena.outskirtschunk-3-2-4",
+      "id": "arena-02.mesh.arena.review-outskirtschunk-2-1",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "OutskirtsChunk_-3_-2"
+      "mesh": "Review_OutskirtsChunk_2_1"
     },
     {
-      "id": "arena-02.mesh.arena.outskirtschunk-3-3",
+      "id": "arena-02.mesh.arena.review-outskirtschunk-2-1-2",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "OutskirtsChunk_3_-3"
+      "mesh": "Review_OutskirtsChunk_2_-1"
     },
     {
-      "id": "arena-02.mesh.arena.outskirtschunk-3-3-2",
+      "id": "arena-02.mesh.arena.review-outskirtschunk-2-2",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "OutskirtsChunk_-3_-3"
+      "mesh": "Review_OutskirtsChunk_2_2"
     },
     {
-      "id": "arena-02.mesh.arena.outskirtschunk-4-0",
+      "id": "arena-02.mesh.arena.review-outskirtschunk-2-2-2",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "OutskirtsChunk_-4_0"
+      "mesh": "Review_OutskirtsChunk_2_-2"
     },
     {
-      "id": "arena-02.mesh.arena.outskirtschunk-4-1",
+      "id": "arena-02.mesh.arena.review-outskirtschunk-2-2-3",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "OutskirtsChunk_-4_1"
+      "mesh": "Review_OutskirtsChunk_-2_2"
     },
     {
-      "id": "arena-02.mesh.arena.outskirtschunk-4-1-2",
+      "id": "arena-02.mesh.arena.review-outskirtschunk-2-2-4",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "OutskirtsChunk_-4_-1"
+      "mesh": "Review_OutskirtsChunk_-2_-2"
     },
     {
-      "id": "arena-02.mesh.arena.outskirtschunk-4-2",
+      "id": "arena-02.mesh.arena.review-outskirtschunk-2-3",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "OutskirtsChunk_-4_2"
+      "mesh": "Review_OutskirtsChunk_2_-3"
     },
     {
-      "id": "arena-02.mesh.arena.outskirtschunk-4-2-2",
+      "id": "arena-02.mesh.arena.review-outskirtschunk-2-3-2",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "OutskirtsChunk_-4_-2"
+      "mesh": "Review_OutskirtsChunk_-2_-3"
     },
     {
-      "id": "arena-02.mesh.arena.outskirtschunk-4-3",
+      "id": "arena-02.mesh.arena.review-outskirtschunk-3-0",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "OutskirtsChunk_-4_-3"
+      "mesh": "Review_OutskirtsChunk_3_0"
     },
     {
-      "id": "arena-02.mesh.arena.rock-tiles",
+      "id": "arena-02.mesh.arena.review-outskirtschunk-3-0-2",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "rock_tiles"
+      "mesh": "Review_OutskirtsChunk_-3_0"
     },
     {
-      "id": "arena-02.mesh.arena.waterchunk-0-0",
+      "id": "arena-02.mesh.arena.review-outskirtschunk-3-1",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "WaterChunk_0_0"
+      "mesh": "Review_OutskirtsChunk_3_1"
     },
     {
-      "id": "arena-02.mesh.arena.waterchunk-0-2",
+      "id": "arena-02.mesh.arena.review-outskirtschunk-3-1-2",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "WaterChunk_0_-2"
+      "mesh": "Review_OutskirtsChunk_3_-1"
     },
     {
-      "id": "arena-02.mesh.arena.waterchunk-1-0",
+      "id": "arena-02.mesh.arena.review-outskirtschunk-3-1-3",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "WaterChunk_1_0"
+      "mesh": "Review_OutskirtsChunk_-3_1"
     },
     {
-      "id": "arena-02.mesh.arena.waterchunk-1-1",
+      "id": "arena-02.mesh.arena.review-outskirtschunk-3-1-4",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "WaterChunk_1_-1"
+      "mesh": "Review_OutskirtsChunk_-3_-1"
     },
     {
-      "id": "arena-02.mesh.arena.waterchunk-1-1-2",
+      "id": "arena-02.mesh.arena.review-outskirtschunk-3-2",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "WaterChunk_-1_1"
+      "mesh": "Review_OutskirtsChunk_3_2"
     },
     {
-      "id": "arena-02.mesh.arena.waterchunk-1-1-3",
+      "id": "arena-02.mesh.arena.review-outskirtschunk-3-2-2",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "WaterChunk_-1_-1"
+      "mesh": "Review_OutskirtsChunk_3_-2"
     },
     {
-      "id": "arena-02.mesh.arena.waterchunk-1-2",
+      "id": "arena-02.mesh.arena.review-outskirtschunk-3-2-3",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "WaterChunk_1_-2"
+      "mesh": "Review_OutskirtsChunk_-3_2"
     },
     {
-      "id": "arena-02.mesh.arena.waterchunk-1-2-2",
+      "id": "arena-02.mesh.arena.review-outskirtschunk-3-2-4",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "WaterChunk_-1_2"
+      "mesh": "Review_OutskirtsChunk_-3_-2"
     },
     {
-      "id": "arena-02.mesh.arena.waterchunk-2-0",
+      "id": "arena-02.mesh.arena.review-outskirtschunk-3-3",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "WaterChunk_-2_0"
+      "mesh": "Review_OutskirtsChunk_3_-3"
     },
     {
-      "id": "arena-02.mesh.arena.waterchunk-2-1",
+      "id": "arena-02.mesh.arena.review-outskirtschunk-3-3-2",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "WaterChunk_-2_1"
+      "mesh": "Review_OutskirtsChunk_-3_-3"
     },
     {
-      "id": "arena-02.mesh.arena.waterchunk-2-1-2",
+      "id": "arena-02.mesh.arena.review-outskirtschunk-4-0",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "WaterChunk_-2_-1"
+      "mesh": "Review_OutskirtsChunk_-4_0"
     },
     {
-      "id": "arena-02.mesh.arena.waterchunk-2-2",
+      "id": "arena-02.mesh.arena.review-outskirtschunk-4-1",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "WaterChunk_2_-2"
+      "mesh": "Review_OutskirtsChunk_-4_1"
     },
     {
-      "id": "arena-02.mesh.arena.waterchunk-2-2-2",
+      "id": "arena-02.mesh.arena.review-outskirtschunk-4-1-2",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "WaterChunk_-2_2"
+      "mesh": "Review_OutskirtsChunk_-4_-1"
     },
     {
-      "id": "arena-02.mesh.arena.waterchunk-2-2-3",
+      "id": "arena-02.mesh.arena.review-outskirtschunk-4-2",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "WaterChunk_-2_-2"
+      "mesh": "Review_OutskirtsChunk_-4_2"
     },
     {
-      "id": "arena-02.mesh.arena.waterchunk-2-3",
+      "id": "arena-02.mesh.arena.review-outskirtschunk-4-2-2",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "WaterChunk_-2_-3"
+      "mesh": "Review_OutskirtsChunk_-4_-2"
     },
     {
-      "id": "arena-02.mesh.arena.waterchunk-3-0",
+      "id": "arena-02.mesh.arena.review-outskirtschunk-4-3",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "WaterChunk_-3_0"
+      "mesh": "Review_OutskirtsChunk_-4_-3"
     },
     {
-      "id": "arena-02.mesh.arena.waterchunk-3-1",
+      "id": "arena-02.mesh.arena.review-rock-tiles",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "WaterChunk_-3_1"
+      "mesh": "Review_rock_tiles"
     },
     {
-      "id": "arena-02.mesh.arena.waterchunk-3-1-2",
+      "id": "arena-02.mesh.arena.review-waterchunk-0-0",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "WaterChunk_-3_-1"
+      "mesh": "Review_WaterChunk_0_0"
     },
     {
-      "id": "arena-02.mesh.arena.waterchunk-3-2",
+      "id": "arena-02.mesh.arena.review-waterchunk-0-2",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "WaterChunk_-3_2"
+      "mesh": "Review_WaterChunk_0_-2"
     },
     {
-      "id": "arena-02.mesh.arena.waterchunk-3-2-2",
+      "id": "arena-02.mesh.arena.review-waterchunk-1-0",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "WaterChunk_-3_-2"
+      "mesh": "Review_WaterChunk_1_0"
     },
     {
-      "id": "arena-02.mesh.arena.waterchunk-3-3",
+      "id": "arena-02.mesh.arena.review-waterchunk-1-1",
       "type": "mesh",
       "source": "Models/arena.glb",
-      "mesh": "WaterChunk_-3_-3"
+      "mesh": "Review_WaterChunk_1_-1"
+    },
+    {
+      "id": "arena-02.mesh.arena.review-waterchunk-1-1-2",
+      "type": "mesh",
+      "source": "Models/arena.glb",
+      "mesh": "Review_WaterChunk_-1_1"
+    },
+    {
+      "id": "arena-02.mesh.arena.review-waterchunk-1-1-3",
+      "type": "mesh",
+      "source": "Models/arena.glb",
+      "mesh": "Review_WaterChunk_-1_-1"
+    },
+    {
+      "id": "arena-02.mesh.arena.review-waterchunk-1-2",
+      "type": "mesh",
+      "source": "Models/arena.glb",
+      "mesh": "Review_WaterChunk_1_-2"
+    },
+    {
+      "id": "arena-02.mesh.arena.review-waterchunk-1-2-2",
+      "type": "mesh",
+      "source": "Models/arena.glb",
+      "mesh": "Review_WaterChunk_-1_2"
+    },
+    {
+      "id": "arena-02.mesh.arena.review-waterchunk-2-0",
+      "type": "mesh",
+      "source": "Models/arena.glb",
+      "mesh": "Review_WaterChunk_-2_0"
+    },
+    {
+      "id": "arena-02.mesh.arena.review-waterchunk-2-1",
+      "type": "mesh",
+      "source": "Models/arena.glb",
+      "mesh": "Review_WaterChunk_-2_1"
+    },
+    {
+      "id": "arena-02.mesh.arena.review-waterchunk-2-1-2",
+      "type": "mesh",
+      "source": "Models/arena.glb",
+      "mesh": "Review_WaterChunk_-2_-1"
+    },
+    {
+      "id": "arena-02.mesh.arena.review-waterchunk-2-2",
+      "type": "mesh",
+      "source": "Models/arena.glb",
+      "mesh": "Review_WaterChunk_2_-2"
+    },
+    {
+      "id": "arena-02.mesh.arena.review-waterchunk-2-2-2",
+      "type": "mesh",
+      "source": "Models/arena.glb",
+      "mesh": "Review_WaterChunk_-2_2"
+    },
+    {
+      "id": "arena-02.mesh.arena.review-waterchunk-2-2-3",
+      "type": "mesh",
+      "source": "Models/arena.glb",
+      "mesh": "Review_WaterChunk_-2_-2"
+    },
+    {
+      "id": "arena-02.mesh.arena.review-waterchunk-2-3",
+      "type": "mesh",
+      "source": "Models/arena.glb",
+      "mesh": "Review_WaterChunk_-2_-3"
+    },
+    {
+      "id": "arena-02.mesh.arena.review-waterchunk-3-0",
+      "type": "mesh",
+      "source": "Models/arena.glb",
+      "mesh": "Review_WaterChunk_-3_0"
+    },
+    {
+      "id": "arena-02.mesh.arena.review-waterchunk-3-1",
+      "type": "mesh",
+      "source": "Models/arena.glb",
+      "mesh": "Review_WaterChunk_-3_1"
+    },
+    {
+      "id": "arena-02.mesh.arena.review-waterchunk-3-1-2",
+      "type": "mesh",
+      "source": "Models/arena.glb",
+      "mesh": "Review_WaterChunk_-3_-1"
+    },
+    {
+      "id": "arena-02.mesh.arena.review-waterchunk-3-2",
+      "type": "mesh",
+      "source": "Models/arena.glb",
+      "mesh": "Review_WaterChunk_-3_2"
+    },
+    {
+      "id": "arena-02.mesh.arena.review-waterchunk-3-2-2",
+      "type": "mesh",
+      "source": "Models/arena.glb",
+      "mesh": "Review_WaterChunk_-3_-2"
+    },
+    {
+      "id": "arena-02.mesh.arena.review-waterchunk-3-3",
+      "type": "mesh",
+      "source": "Models/arena.glb",
+      "mesh": "Review_WaterChunk_-3_-3"
     },
     {
       "id": "arena-02.skeleton.arena.skin-0.node-94",
@@ -806,6 +816,13 @@
       "flipY": false
     },
     {
+      "id": "arena-02.texture.arena.arena-ground-baked-srgb-b7937ce33b",
+      "type": "texture",
+      "source": "Textures/arena-arena-ground-baked-b7937ce33b.png",
+      "srgb": true,
+      "flipY": false
+    },
+    {
       "id": "arena-02.texture.arena.cactus-srgb-b83b9373eb",
       "type": "texture",
       "source": "Textures/arena-cactus-b83b9373eb.png",
@@ -813,23 +830,16 @@
       "flipY": false
     },
     {
-      "id": "arena-02.texture.arena.clay-side-srgb-98505f58a3",
+      "id": "arena-02.texture.arena.clay-side-2k-srgb-355943d8a2",
       "type": "texture",
-      "source": "Textures/arena-clay-side-98505f58a3.png",
+      "source": "Textures/arena-clay-side-2k-355943d8a2.png",
       "srgb": true,
       "flipY": false
     },
     {
-      "id": "arena-02.texture.arena.clay-top-n-linear-ffb17ab0bd",
+      "id": "arena-02.texture.arena.clay-top-2k-srgb-2ad8091409",
       "type": "texture",
-      "source": "Textures/arena-clay-top-n-ffb17ab0bd.png",
-      "srgb": false,
-      "flipY": false
-    },
-    {
-      "id": "arena-02.texture.arena.clay-top-srgb-42e5dc93c5",
-      "type": "texture",
-      "source": "Textures/arena-clay-top-42e5dc93c5.png",
+      "source": "Textures/arena-clay-top-2k-2ad8091409.png",
       "srgb": true,
       "flipY": false
     },
@@ -876,13 +886,6 @@
       "flipY": false
     },
     {
-      "id": "arena-02.texture.arena.ground-color-srgb-a38d9ae213",
-      "type": "texture",
-      "source": "Textures/arena-ground-color-a38d9ae213.png",
-      "srgb": true,
-      "flipY": false
-    },
-    {
       "id": "arena-02.texture.arena.leaf-srgb-26b95c98da",
       "type": "texture",
       "source": "Textures/arena-leaf-26b95c98da.png",
@@ -897,9 +900,16 @@
       "flipY": false
     },
     {
-      "id": "arena-02.texture.arena.water-srgb-ffe98c2cc3",
+      "id": "arena-02.texture.arena.water-surface-2k-srgb-b110189dd2",
       "type": "texture",
-      "source": "Textures/arena-water-ffe98c2cc3.png",
+      "source": "Textures/arena-water-surface-2k-b110189dd2.png",
+      "srgb": true,
+      "flipY": false
+    },
+    {
+      "id": "arena-02.texture.arena.wood-2k-srgb-6878d0b16b",
+      "type": "texture",
+      "source": "Textures/arena-wood-2k-6878d0b16b.png",
       "srgb": true,
       "flipY": false
     },
@@ -911,16 +921,9 @@
       "flipY": false
     },
     {
-      "id": "arena-02.texture.arena.wood-n-linear-8802b314cc",
+      "id": "arena-02.texture.arena.wood-light-2k-srgb-009a67869a",
       "type": "texture",
-      "source": "Textures/arena-wood-n-8802b314cc.png",
-      "srgb": false,
-      "flipY": false
-    },
-    {
-      "id": "arena-02.texture.arena.wood-srgb-49f9672e9b",
-      "type": "texture",
-      "source": "Textures/arena-wood-49f9672e9b.png",
+      "source": "Textures/arena-wood-light-2k-009a67869a.png",
       "srgb": true,
       "flipY": false
     }

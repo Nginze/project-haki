@@ -695,6 +695,12 @@ def build():
     project.skybox_asset = ""
     project.import_after_export = True
     project.set_entry = True
+    # Retain the approved canyon finish when rebuilding the arena layout.
+    if (SOURCE / 'clay_top_2k.png').exists():
+        polish=runpy.run_path(str(ROOT / 'tools/blender/arenas/material_review.py'))
+        polish['bake_ground'](SOURCE,bounds)
+        if 'material_review_applied' in scene:del scene['material_review_applied']
+        polish['apply'](target_scene=scene,maps_directory=SOURCE)
     bpy.ops.haki.repair_ids()
     editor = next(m for n, m in sys.modules.items() if n.endswith("haki_editor.editor"))
     errors = editor.validate_scene(bpy.context)

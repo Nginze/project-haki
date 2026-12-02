@@ -46,7 +46,7 @@
     },
     "RoughnessFactor": {
       "type": "float",
-      "value": 0.11999999731779099
+      "value": 0.8999999761581421
     },
     "UseMetallicRoughnessTexture": {
       "type": "int",
@@ -122,7 +122,7 @@
     },
     "BaseColorTexture": {
       "type": "texture2D",
-      "value": "arena-02.texture.arena.water-srgb-ffe98c2cc3"
+      "value": "arena-02.texture.arena.clay-top-2k-srgb-2ad8091409"
     }
   }
 }
