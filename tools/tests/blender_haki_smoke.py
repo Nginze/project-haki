@@ -3,6 +3,7 @@ Creates a disposable arena, exports/imports through the real operator, checks pr
 coordinate conversion, IDs and validation, then unregisters the add-on.
 """
 import json
+import struct
 from pathlib import Path
 import sys
 import tempfile
@@ -46,6 +47,16 @@ with tempfile.TemporaryDirectory(prefix='haki-blender-test-') as temporary:
     wall.haki_settings.size = (2,4,6)
     wall.haki_settings.offset = (0.25,0.5,0.75)
     wall_id = wall.haki_settings.stable_id
+    # The runtime reads COLOR_0, including baked AO that isn't wired into a
+    # Blender shader. A preceding unused layer must not displace the active one.
+    unused = wall.data.color_attributes.new(name='Unused',type='FLOAT_COLOR',domain='CORNER')
+    for item in unused.data:item.color=(1,1,1,1)
+    ao = wall.data.color_attributes.new(name='ActiveAO',type='FLOAT_COLOR',domain='CORNER')
+    for item in ao.data:item.color=(.4,.6,.8,1)
+    wall.data.color_attributes.active_color = ao
+    wall.data.color_attributes.render_color_index = 1
+    other = bpy.data.scenes.new('DoNotExport')
+    other.collection.objects.link(bpy.data.objects.new('OffSceneOnly',wall.data.copy()))
     # Explicit previews use the same local dimensions and offset as exported metadata.
     assert len(editor.preview_lines(wall)) == 24
     bpy.ops.haki.add_marker(character=True)
@@ -135,6 +146,19 @@ with tempfile.TemporaryDirectory(prefix='haki-blender-test-') as temporary:
     wall_id = wall.haki_settings.stable_id
     assert editor.validate_scene(bpy.context) == [], editor.validate_scene(bpy.context)
     assert bpy.ops.haki.export() == {'FINISHED'}
+    glb = (root/'Assets/Game/Scenes/smoke/Models/arena.glb').read_bytes()
+    length = struct.unpack_from('<I',glb,12)[0]
+    document = json.loads(glb[20:20+length])
+    assert len(document['scenes']) == 1, 'Unrelated Blender scenes were exported'
+    assert not any(n.get('name')=='OffSceneOnly' for n in document['nodes'])
+    primitive = next(m for m in document['meshes'] if m.get('name')==wall.data.name)['primitives'][0]
+    assert 'COLOR_0' in primitive['attributes'] and 'COLOR_1' not in primitive['attributes']
+    accessor = document['accessors'][primitive['attributes']['COLOR_0']]
+    view = document['bufferViews'][accessor['bufferView']]
+    offset = 28+length+view.get('byteOffset',0)+accessor.get('byteOffset',0)
+    fmt,maximum = {5121:('B',255),5123:('H',65535),5126:('f',1)}[accessor['componentType']]
+    values = struct.unpack_from('<'+fmt*4,glb,offset)
+    assert all(abs(a/maximum-b)<.005 for a,b in zip(values,(.4,.6,.8,1))),values
     scene = json.loads((root/'Assets/Game/Scenes/smoke/smoke.scene.json').read_text())
     assert scene['environment']['texture'] == 'engine.texture.environment.qwantani-dusk'
     entities = {e['id']:e for e in scene['entities']}

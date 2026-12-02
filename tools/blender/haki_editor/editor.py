@@ -396,10 +396,16 @@ class HAKI_OT_export(bpy.types.Operator):
             # Stage beside destination so asset IDs/file selectors match the final export name.
             with tempfile.TemporaryDirectory(prefix='.haki_settings-',dir=destination.parent) as stage:
                 glb = Path(stage)/destination.name
+                # Haki consumes COLOR_0. Blender's MATERIAL mode may put an active
+                # AO/color layer in COLOR_1 instead. Export only the current scene.
+                properties=bpy.ops.export_scene.gltf.get_rna_type().properties
+                options={key:value for key,value in (
+                    ('use_active_scene',True),('export_vertex_color','ACTIVE'),
+                    ('export_all_vertex_colors',False)) if key in properties}
                 result = bpy.ops.export_scene.gltf(filepath=str(glb),export_format='GLB',
                     export_extras=True,export_yup=True,export_cameras=True,export_lights=True,
                     export_import_convert_lighting_mode='RAW',
-                    use_selection=False,use_visible=True,export_apply=True)
+                    use_selection=False,use_visible=True,export_apply=True,**options)
                 if 'FINISHED' not in result:
                     raise ValueError('Blender GLB export did not finish')
                 if project.import_after_export:

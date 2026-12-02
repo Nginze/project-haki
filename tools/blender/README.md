@@ -1,8 +1,8 @@
-# Haki Blender editor 0.2.1
+# Haki Blender editor 0.2.3
 
 ## Install and open
 
-Build with `python3 tools/blender/build_extension.py`, then install `dist/haki_editor-0.2.1.zip` through
+Build with `python3 tools/blender/build_extension.py`, then install `dist/haki_editor-0.2.3.zip` through
 Blender Preferences > Get Extensions > Install from Disk. Replace the previous extension and restart Blender.
 Open `Assets/Game/Scenes/arena-01/arena-01.blend`. The old source is retained in Archive and should not be edited.
 The 3D viewport's N sidebar has the Haki tab.
@@ -65,7 +65,9 @@ after duplicating configured entities. Renaming/moving preserves identity. Make 
 make collections with authored metadata real before export, then repair IDs.
 
 Export Arena stages GLB, validates it with the importer, and generates scene-local materials, textures, catalog,
-scene JSON and receipt. Receipts track generated files. Reimport preserves Blender files, Lua scripts and other
+scene JSON and receipt. Only the active Blender scene is exported. Its render-active vertex-color layer is
+written to `COLOR_0`, preserving baked prop shading in the runtime. Receipts track generated files.
+Reimport preserves Blender files, Lua scripts and other
 unowned files; conflicting authored output paths fail rather than being overwritten. Do not edit generated
 materials/scene JSON expecting those edits to survive reimport.
 
