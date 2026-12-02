@@ -1,0 +1,147 @@
+{
+  "cleanup": {
+    "Body": {
+      "vertices_before": 12332,
+      "vertices_after": 10595,
+      "tiny_holes_filled": 0
+    },
+    "jacket": {
+      "vertices_before": 2881,
+      "vertices_after": 2657,
+      "tiny_holes_filled": 0
+    },
+    "shorts": {
+      "vertices_before": 3018,
+      "vertices_after": 2639,
+      "tiny_holes_filled": 0
+    },
+    "belt": {
+      "vertices_before": 2909,
+      "vertices_after": 2604,
+      "tiny_holes_filled": 0
+    },
+    "jacket-buttons": {
+      "vertices_before": 3541,
+      "vertices_after": 2525,
+      "tiny_holes_filled": 0
+    },
+    "sandals": {
+      "vertices_before": 2925,
+      "vertices_after": 2589,
+      "tiny_holes_filled": 0
+    },
+    "covered_skin_faces_removed": 886
+  },
+  "maximum_body_weight_transfer_distance": 8.462315008728183e-07,
+  "source_hashes": {
+    "1_rig.glb": "65c1d97cabf3e81c4b48ff7198ff9ef8359779b6f582811187f53cd7161df124",
+    "1_sandals.glb": "f80d974be89856d34c6874f79ec3b223dedeec2566a2821712ed458982c1e8fd",
+    "1_belt.glb": "3f8d4b1c9c802f29f7b516f48ecce9f934631444dbcebe6d4dccdc11c786087e",
+    "1_jacket-buttons.glb": "79ce06da6a86065fdb188a1004e29701b1aeb686bef20146fd158504799e4d07",
+    "1_shorts.glb": "97fd56f8581a651620a77ccfce09f0cc94b84f9aa6a623dc37e300a120aa6e17",
+    "1_body.glb": "37f5c776004c1bccbe3b1d18b180ccca205fac61f0ec910668fa4d0adebebb40",
+    "1_jacket.glb": "6b2215f445c14c4535f8d4820229d2a0b634c23f42f2b6a0968a7d204d42d980"
+  },
+  "mesh_objects": 1,
+  "bones": 65,
+  "vertices": 22989,
+  "triangles": 44795,
+  "material_slots": 6,
+  "height_metres": 1.8000002106224855,
+  "max_bone_influences": 4,
+  "weight_errors": 0,
+  "rest_pose_error": 1.228781230931777e-07,
+  "rig_check_max_vertex_motion_metres": 0.4120375108856873,
+  "topology": {
+    "loose_vertices": 0,
+    "loose_edges": 0,
+    "boundary_edges": 1153,
+    "degenerate_faces": 0
+  },
+  "textures": {
+    "1_body_basecolor.jpg": [
+      4096,
+      4096
+    ],
+    "1_jacket_basecolor.jpg": [
+      4096,
+      4096
+    ],
+    "1_shorts_basecolor.jpg": [
+      4096,
+      4096
+    ],
+    "1_belt_basecolor.jpg": [
+      4096,
+      4096
+    ],
+    "1_jacket-buttons_basecolor.jpg": [
+      4096,
+      4096
+    ],
+    "1_sandals_basecolor.jpg": [
+      4096,
+      4096
+    ]
+  },
+  "notes": [
+    "Hidden upper-arm skin is intentionally removed inside the modeled sleeves. These protected clothing seams are not watertight.",
+    "Skinning is retained; production gameplay clips, stretch deformation and Haki shaders are not created by this assembly pass.",
+    "Geometry and UVs are preserved per clothing part; the final object has several material slots."
+  ],
+  "glb_roundtrip_max_position_difference_metres": 1.4614585097660893e-06,
+  "glb_self_contained": true,
+  "polish": {
+    "script": "tools/blender/characters/polish_elastic_brawler.py",
+    "backup": "elastic-brawler-polished.pre-polish.blend",
+    "overlaps": {
+      "sandal_strap_inside_foot": 0,
+      "buttons_inside_jacket": 0,
+      "jacket_inside_sash_band": 0
+    },
+    "rest_pose_error": 1.228790054294737e-07,
+    "rig_check_max_vertex_motion": 0.23154493003366106,
+    "vertices": 22989
+  },
+  "animation": {
+    "script": "tools/blender/characters/animate_elastic_brawler.py",
+    "source": "Mixamo (In Place), retargeted",
+    "fps": 30,
+    "clips": {
+      "Idle": {
+        "source": "Idle.fbx",
+        "frames": 301,
+        "seconds": 10.0,
+        "loop_error": 1e-06,
+        "hips_sway_m": 0.009,
+        "ground_shift_m": 0.028
+      },
+      "Walk": {
+        "source": "Walking.fbx",
+        "frames": 32,
+        "seconds": 1.033,
+        "loop_error": 3.6e-05,
+        "hips_sway_m": 0.029,
+        "ground_shift_m": 0.0473,
+        "stride_speed_mps": 1.262
+      },
+      "Run": {
+        "source": "Running.fbx",
+        "frames": 20,
+        "seconds": 0.633,
+        "loop_error": 2e-06,
+        "hips_sway_m": 0.037,
+        "ground_shift_m": 0.0484,
+        "stride_speed_mps": 4.112
+      }
+    },
+    "glb": {
+      "animations": [
+        "Idle",
+        "Run",
+        "Walk"
+      ],
+      "joints": 65
+    }
+  }
+}
