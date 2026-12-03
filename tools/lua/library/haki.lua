@@ -454,6 +454,14 @@ function draw.screen_size() end
 ---@return number width, number height
 function draw.measure(text, size) end
 
+---@class HakiAppAPI
+app = {}
+---The value of a launch option: `Engine --player 2` gives `app.arg("player") == "2"`.
+---`--flag` alone gives "", an option that was not passed gives nil.
+---@param name string
+---@return string?
+function app.arg(name) end
+
 ---@class HakiTime
 ---@field dt number Fixed tick duration in seconds.
 ---@field elapsed number Simulation elapsed time in seconds.

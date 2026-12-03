@@ -1,8 +1,10 @@
+#include "Haki/Core/CommandLine.h"
 #include "Haki/Core/Game.h"
 #include "Haki/Logging/ConsoleLogger.h"
 #include "Haki/Logging/Logger.h"
 
 int main(int argc, char const *argv[]) {
+  Haki::CommandLine::Set(argc, argv);
 
   ConsoleLogger console;
   Logger::SetLogger(&console);

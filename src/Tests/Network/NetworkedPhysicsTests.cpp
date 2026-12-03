@@ -6,6 +6,7 @@
 // NetworkedPhysicsSystem::ConnectWithTransport with a configurable delay and loss in each direction.
 // One test runs over real UDP through NetworkManager.
 
+#include "Haki/Core/CommandLine.h"
 #include "Haki/Network/GameProtocol.h"
 #include "Haki/Network/NetworkManager.h"
 #include "Haki/Physics/PhysicsCore.h"
@@ -604,6 +605,17 @@ void TestLua()
                        "assert(physics.remote_player(2) == nil)\n"
                        "physics.disconnect() assert(physics.net_status() == 'offline')"),
           "lua: net_stats, remote_player and disconnect");
+
+    // Launch options pick the identity of each game instance (Engine --player 2).
+    const char *argv[] = {"Engine", "--player", "2", "--token=1234567890987654", "--windowed", "--session", "1001"};
+    CommandLine::Set(7, argv);
+    Check(CommandLine::Get("player") == "2" && CommandLine::Get("token") == "1234567890987654" &&
+              CommandLine::Get("windowed") == "" && CommandLine::Get("session") == "1001" && !CommandLine::Get("missing"),
+          "command line: --name value, --name=value and bare flags");
+    Check(run(scripts, "assert(app.arg('player') == '2' and app.arg('windowed') == '' and app.arg('missing') == nil)\n"
+                       "assert(math.tointeger(tonumber(app.arg('token'))) == 1234567890987654)"),
+          "lua: app.arg reads launch options with full 64-bit tokens");
+    CommandLine::Clear();
     scripts.Shutdown();
     NetworkManager::SetActive(nullptr);
 }

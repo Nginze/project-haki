@@ -5,6 +5,7 @@
 
 #include "Haki/AssetManager/AnimationClip.h"
 #include "Haki/AssetManager/AssetManager.h"
+#include "Haki/Core/CommandLine.h"
 #include "Haki/Input/InputManager.h"
 #include "Haki/Logging/Logger.h"
 #include "Haki/Renderer/Canvas.h"
@@ -869,6 +870,18 @@ std::string JoinArguments(sol::variadic_args args, sol::this_state state)
     return text;
 }
 
+void RegisterApp(sol::state &lua)
+{
+    sol::table app = lua.create_named_table("app");
+    // app.arg("player") -> the value of the launch option --player, or nil.
+    app["arg"] = [](const std::string &name, sol::this_state state) -> sol::object {
+        const auto value = CommandLine::Get(name);
+        if (!value)
+            return sol::lua_nil;
+        return sol::make_object(state, *value);
+    };
+}
+
 void RegisterLog(sol::state &lua)
 {
     sol::table log = lua.create_named_table("log");
@@ -1048,6 +1061,7 @@ void RegisterScriptBindings(sol::state &lua, ScriptRuntime &runtime)
     RegisterInput(lua, runtime);
     RegisterDraw(lua, runtime);
     RegisterLog(lua);
+    RegisterApp(lua);
     RegisterNetwork(lua, runtime);
     lua.create_named_table("time");
     UpdateScriptTime(lua, runtime);

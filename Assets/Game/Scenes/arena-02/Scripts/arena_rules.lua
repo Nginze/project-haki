@@ -1,4 +1,11 @@
 -- Keep authored framing until the moving player approaches a screen edge.
+-- Players of the local test session (the POST /internal/create-session request for session 1001).
+-- Start each Engine as a different one: `Engine --player 1`, `Engine --player 2`.
+local TEST_JOIN_TOKENS = {
+	[1] = 9876543210123456,
+	[2] = 1234567890987654,
+}
+
 ---@class SandboxRules : HakiSceneScript
 ---@field player_name string
 ---@field edge_threshold number
@@ -67,15 +74,30 @@ function Rules:acquire_camera()
 	return true
 end
 
+-- The player this instance joins as. Launch options override the properties:
+--   --player N   join as player N (its token comes from TEST_JOIN_TOKENS unless --token is given)
+--   --token T    join token,  --session S   session id
+---@return integer player, integer token, integer session
+function Rules:join_identity()
+	local player = math.tointeger(tonumber(app.arg("player") or "")) or self.player_id
+	local token = math.tointeger(tonumber(app.arg("token") or ""))
+		or (app.arg("player") and TEST_JOIN_TOKENS[player])
+		or self.join_token
+	local session = math.tointeger(tonumber(app.arg("session") or "")) or self.session
+	return player, token, session
+end
+
 function Rules:on_start()
 	-- Join the server session. The scene's networked physics then predicts the player, reconciles it
 	-- with server snapshots and shows the other players.
+	local player, token, session = self:join_identity()
+	log.info("joining session", session, "as player", player)
 	local ok, err = pcall(physics.connect, {
 		host = self.server_host,
 		port = self.server_port,
-		session = self.session,
-		player = self.player_id,
-		token = self.join_token,
+		session = session,
+		player = player,
+		token = token,
 	})
 	if not ok then
 		log.warn("Playing offline:", err) -- the camera rules below still run
