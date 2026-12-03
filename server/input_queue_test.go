@@ -63,3 +63,38 @@ func TestInputQueueClampsAndSanitizes(t *testing.T) {
 		t.Fatalf("move length² %v, want 1", l)
 	}
 }
+
+func TestInputQueueTrimsLastingBacklog(t *testing.T) {
+	s, p := queueSession()
+	seq := uint32(0)
+	send := func() { seq++; s.SetInput(p, seq, seq, 0, 0, 0) }
+	for i := 0; i < 6; i++ { // a burst: the queue is 6 deep
+		send()
+	}
+	// Steady state afterwards: one input in, one input out per tick.
+	for tick := 0; tick < 4*BacklogTicksLimit; tick++ {
+		send()
+		p.consumeInput()
+	}
+	if len(p.Inputs) > TargetQueuedInputs {
+		t.Fatalf("backlog of %d inputs never drained", len(p.Inputs))
+	}
+	if p.LastInputSeq != seq-uint32(len(p.Inputs)) {
+		t.Fatalf("ack %d does not match the newest consumed input", p.LastInputSeq)
+	}
+}
+
+func TestInputQueueKeepsSmallJitterBuffer(t *testing.T) {
+	s, p := queueSession()
+	seq := uint32(0)
+	send := func() { seq++; s.SetInput(p, seq, seq, 0, 0, 0) }
+	send()
+	send()
+	for tick := 0; tick < 4*BacklogTicksLimit; tick++ {
+		send()
+		p.consumeInput()
+		if p.LastInputSeq != uint32(tick+1) {
+			t.Fatalf("tick %d: an input was skipped although the queue stayed within the jitter allowance", tick)
+		}
+	}
+}

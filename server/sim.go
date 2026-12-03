@@ -93,9 +93,20 @@ func (s *GameSession) SetInput(p *Player, seq, inputTick uint32, buttons uint16,
 }
 
 // consumeInput applies the next queued input, or keeps the previous one when none arrived in time.
+// A lasting backlog is trimmed by one input (see TargetQueuedInputs).
 func (p *Player) consumeInput() {
 	if len(p.Inputs) == 0 {
+		p.BacklogTicks = 0
 		return
+	}
+	if len(p.Inputs)-1 > TargetQueuedInputs { // what stays queued after this tick
+		p.BacklogTicks++
+	} else {
+		p.BacklogTicks = 0
+	}
+	if p.BacklogTicks >= BacklogTicksLimit {
+		p.Inputs = append(p.Inputs[:0], p.Inputs[1:]...) // skip the oldest
+		p.BacklogTicks = 0
 	}
 	in := p.Inputs[0]
 	p.Inputs = append(p.Inputs[:0], p.Inputs[1:]...)
