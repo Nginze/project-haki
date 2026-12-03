@@ -22,7 +22,12 @@ type Player struct {
 	Connected bool
 	LastSeen  time.Time
 
-	// Latest input, written by the UDP goroutines and consumed by the tick loop.
+	// Inputs not yet simulated, sorted by Seq. The UDP goroutines append (SetInput); the tick loop
+	// consumes exactly one per tick so the client can replay its predictions input by input.
+	Inputs []QueuedInput
+
+	// The input applied on the latest tick (repeated while the queue is empty). LastInputSeq is
+	// sent in snapshots: the snapshot's state is the state after applying that input.
 	LastInputSeq uint32
 	InputTick    uint32
 	Buttons      uint16
@@ -37,6 +42,19 @@ type Player struct {
 	Grounded  bool
 	InGrass   bool
 }
+
+// QueuedInput is one PktPlayerInput waiting for its tick.
+type QueuedInput struct {
+	Seq       uint32
+	InputTick uint32
+	Buttons   uint16
+	MoveX     float32
+	MoveZ     float32
+}
+
+// MaxQueuedInputs bounds how far a player's inputs can run ahead of the simulation. When a burst
+// overflows it, the oldest inputs are dropped so latency doesn't build up.
+const MaxQueuedInputs = 8
 
 type GameSession struct {
 	SessionID  uint64

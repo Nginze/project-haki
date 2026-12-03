@@ -70,10 +70,14 @@ func (s *GameSession) playersInOrder() []*Player {
 	return players
 }
 
-// SetInput records a player's latest input. Older or duplicate sequences are ignored.
-// Caller holds s.mu.
+// SetInput queues a player's input for the tick loop. Inputs at or below the newest queued or
+// applied sequence are duplicates or arrived out of order and are ignored. Caller holds s.mu.
 func (s *GameSession) SetInput(p *Player, seq, inputTick uint32, buttons uint16, moveX, moveZ float32) {
-	if seq <= p.LastInputSeq && p.LastInputSeq != 0 {
+	newest := p.LastInputSeq
+	if n := len(p.Inputs); n > 0 {
+		newest = p.Inputs[n-1].Seq
+	}
+	if seq <= newest && newest != 0 {
 		return
 	}
 	if !finite(moveX) || !finite(moveZ) {
@@ -82,7 +86,20 @@ func (s *GameSession) SetInput(p *Player, seq, inputTick uint32, buttons uint16,
 	if l := float32(math.Hypot(float64(moveX), float64(moveZ))); l > 1 {
 		moveX, moveZ = moveX/l, moveZ/l
 	}
-	p.LastInputSeq, p.InputTick, p.Buttons, p.MoveX, p.MoveZ = seq, inputTick, buttons, moveX, moveZ
+	p.Inputs = append(p.Inputs, QueuedInput{Seq: seq, InputTick: inputTick, Buttons: buttons, MoveX: moveX, MoveZ: moveZ})
+	if over := len(p.Inputs) - MaxQueuedInputs; over > 0 {
+		p.Inputs = append(p.Inputs[:0], p.Inputs[over:]...)
+	}
+}
+
+// consumeInput applies the next queued input, or keeps the previous one when none arrived in time.
+func (p *Player) consumeInput() {
+	if len(p.Inputs) == 0 {
+		return
+	}
+	in := p.Inputs[0]
+	p.Inputs = append(p.Inputs[:0], p.Inputs[1:]...)
+	p.LastInputSeq, p.InputTick, p.Buttons, p.MoveX, p.MoveZ = in.Seq, in.InputTick, in.Buttons, in.MoveX, in.MoveZ
 }
 
 // SimulateTick advances the match by one fixed step. Caller holds s.mu (write).
@@ -113,6 +130,7 @@ func (s *GameSession) SimulateTick(now time.Time) error {
 		if !p.Connected {
 			continue
 		}
+		p.consumeInput()
 		speed := s.Map.MoveSpeed
 		if p.Buttons&ButtonWalk != 0 && s.Map.WalkSpeed > 0 {
 			speed = s.Map.WalkSpeed
