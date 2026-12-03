@@ -32,15 +32,25 @@ void Scene::SetScripting(std::filesystem::path scriptRoot, std::string sceneScri
     sceneScript_ = std::move(sceneScript);
 }
 
+bool Scene::UseNetworkedPhysics(const NetworkedPhysicsSettings &settings)
+{
+    if (physics_->IsInitialized())
+    {
+        return false;
+    }
+    physics_ = std::make_unique<NetworkedPhysicsSystem>(settings);
+    return true;
+}
+
 void Scene::UpdateRuntime(float deltaTime)
 {
-    if (!physics_.IsInitialized() && PhysicsCore::IsInitialized())
+    if (!physics_->IsInitialized() && PhysicsCore::IsInitialized())
     {
-        physics_.Initialize(registry_);
+        physics_->Initialize(registry_);
     }
     if (!scripts_.IsInitialized() && (!sceneScript_.empty() || !registry_.view<ScriptComponent>().empty()))
     {
-        scripts_.Initialize(registry_, &physics_, scriptRoot_, sceneScript_);
+        scripts_.Initialize(registry_, physics_.get(), scriptRoot_, sceneScript_);
     }
 
     if (simulationPaused_)
@@ -67,7 +77,7 @@ void Scene::UpdateRuntime(float deltaTime)
     cpuTimings_.ScriptsMs += elapsedMs(start);
 
     start = Clock::now();
-    physics_.Update(registry_, deltaTime);
+    physics_->Update(registry_, deltaTime);
     cpuTimings_.PhysicsMs += elapsedMs(start);
     if (ticking)
     {

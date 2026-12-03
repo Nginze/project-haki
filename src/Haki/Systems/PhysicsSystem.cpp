@@ -458,7 +458,8 @@ const std::vector<PhysicsContactEvent> &PhysicsSystem::GetContactEvents() const
 
 void PhysicsSystem::CreatePendingCharacters(entt::registry &registry)
 {
-    auto view = registry.view<TransformComponent, CharacterControllerComponent>();
+    // Network proxies (remote players) are positioned from server snapshots and get no Jolt character.
+    auto view = registry.view<TransformComponent, CharacterControllerComponent>(entt::exclude<NetworkProxyComponent>);
     for (const entt::entity entity : view)
     {
         if (state_->Characters.contains(entity))
@@ -515,6 +516,36 @@ void PhysicsSystem::CreatePendingCharacters(entt::registry &registry)
 
 void PhysicsSystem::UpdateCharacters(entt::registry &registry, float deltaTime)
 {
+    for (auto &[entity, record] : state_->Characters)
+    {
+        (void)record;
+        const auto *controller = registry.try_get<CharacterControllerComponent>(entity);
+        if (controller)
+        {
+            StepCharacter(registry, entity, controller->DesiredVelocity, deltaTime);
+        }
+    }
+}
+
+bool PhysicsSystem::StepCharacter(entt::registry &registry, entt::entity entity, const glm::vec3 &desiredVelocity,
+                                  float deltaTime)
+{
+    if (!state_ || !(deltaTime > 0.0f))
+    {
+        return false;
+    }
+    const auto found = state_->Characters.find(entity);
+    auto *transform = registry.try_get<TransformComponent>(entity);
+    auto *controller = registry.try_get<CharacterControllerComponent>(entity);
+    if (found == state_->Characters.end() || !transform || !controller)
+    {
+        return false;
+    }
+    State::CharacterRecord &record = found->second;
+    JPH::CharacterVirtual &character = *record.Character;
+
+    // Keep in sync with server/bridge/character.cpp (StepCharacter): networked prediction relies on the
+    // client and the server moving characters identically.
     const JPH::DefaultBroadPhaseLayerFilter broadPhaseFilter(state_->ObjectVsBroadPhaseLayerFilter,
                                                              ToObjectLayer(PhysicsLayer::Character));
     const JPH::DefaultObjectLayerFilter objectLayerFilter(state_->ObjectLayerPairFilter,
@@ -523,57 +554,81 @@ void PhysicsSystem::UpdateCharacters(entt::registry &registry, float deltaTime)
     const JPH::ShapeFilter shapeFilter;
     const JPH::Vec3 gravity = state_->World.GetGravity();
 
-    for (auto &[entity, record] : state_->Characters)
+    // Gameplay moved the transform directly (spawn, respawn, knock-back teleport).
+    if (transform->Translation != record.LastPosition)
     {
-        auto *transform = registry.try_get<TransformComponent>(entity);
-        auto *controller = registry.try_get<CharacterControllerComponent>(entity);
-        if (!transform || !controller)
-        {
-            continue;
-        }
-        JPH::CharacterVirtual &character = *record.Character;
-
-        // Gameplay moved the transform directly (spawn, respawn, knock-back teleport).
-        if (transform->Translation != record.LastPosition)
-        {
-            character.SetPosition(ToJolt(transform->Translation));
-            character.SetLinearVelocity(JPH::Vec3::sZero());
-        }
-
-        const glm::vec3 desired = std::isfinite(controller->DesiredVelocity.x) &&
-                                          std::isfinite(controller->DesiredVelocity.z)
-                                      ? glm::vec3(controller->DesiredVelocity.x, 0.0f, controller->DesiredVelocity.z)
-                                      : glm::vec3(0.0f);
-        const JPH::Vec3 characterGravity = gravity * controller->GravityFactor;
-
-        character.UpdateGroundVelocity();
-        const JPH::Vec3 groundVelocity = character.GetGroundVelocity();
-        const JPH::Vec3 currentVelocity = character.GetLinearVelocity();
-        const bool movingAwayFromGround = (currentVelocity.GetY() - groundVelocity.GetY()) >= 0.1f;
-
-        JPH::Vec3 velocity;
-        if (character.GetGroundState() == JPH::CharacterVirtual::EGroundState::OnGround && !movingAwayFromGround)
-        {
-            velocity = groundVelocity + ToJolt(desired);
-        }
-        else
-        {
-            velocity = JPH::Vec3(desired.x, currentVelocity.GetY(), desired.z);
-        }
-        velocity += characterGravity * deltaTime;
-        character.SetLinearVelocity(velocity);
-
-        JPH::CharacterVirtual::ExtendedUpdateSettings updateSettings;
-        updateSettings.mWalkStairsStepUp = JPH::Vec3(0.0f, std::max(controller->StepHeight, 0.0f), 0.0f);
-        character.ExtendedUpdate(deltaTime, characterGravity, updateSettings, broadPhaseFilter, objectLayerFilter,
-                                 bodyFilter, shapeFilter, PhysicsCore::GetTempAllocator());
-
-        transform->Translation = ToGlm(character.GetPosition());
-        record.LastPosition = transform->Translation;
-        controller->Velocity = ToGlm(character.GetLinearVelocity());
-        controller->Grounded = character.GetGroundState() == JPH::CharacterVirtual::EGroundState::OnGround;
-        controller->GroundNormal = controller->Grounded ? ToGlm(character.GetGroundNormal()) : glm::vec3(0.0f, 1.0f, 0.0f);
+        character.SetPosition(ToJolt(transform->Translation));
+        character.SetLinearVelocity(JPH::Vec3::sZero());
     }
+
+    const glm::vec3 desired = std::isfinite(desiredVelocity.x) && std::isfinite(desiredVelocity.z)
+                                  ? glm::vec3(desiredVelocity.x, 0.0f, desiredVelocity.z)
+                                  : glm::vec3(0.0f);
+    const JPH::Vec3 characterGravity = gravity * controller->GravityFactor;
+
+    character.UpdateGroundVelocity();
+    const JPH::Vec3 groundVelocity = character.GetGroundVelocity();
+    const JPH::Vec3 currentVelocity = character.GetLinearVelocity();
+    const bool movingAwayFromGround = (currentVelocity.GetY() - groundVelocity.GetY()) >= 0.1f;
+
+    JPH::Vec3 velocity;
+    if (character.GetGroundState() == JPH::CharacterVirtual::EGroundState::OnGround && !movingAwayFromGround)
+    {
+        velocity = groundVelocity + ToJolt(desired);
+    }
+    else
+    {
+        velocity = JPH::Vec3(desired.x, currentVelocity.GetY(), desired.z);
+    }
+    velocity += characterGravity * deltaTime;
+    character.SetLinearVelocity(velocity);
+
+    JPH::CharacterVirtual::ExtendedUpdateSettings updateSettings;
+    updateSettings.mWalkStairsStepUp = JPH::Vec3(0.0f, std::max(controller->StepHeight, 0.0f), 0.0f);
+    character.ExtendedUpdate(deltaTime, characterGravity, updateSettings, broadPhaseFilter, objectLayerFilter,
+                             bodyFilter, shapeFilter, PhysicsCore::GetTempAllocator());
+
+    transform->Translation = ToGlm(character.GetPosition());
+    record.LastPosition = transform->Translation;
+    controller->Velocity = ToGlm(character.GetLinearVelocity());
+    controller->Grounded = character.GetGroundState() == JPH::CharacterVirtual::EGroundState::OnGround;
+    controller->GroundNormal = controller->Grounded ? ToGlm(character.GetGroundNormal()) : glm::vec3(0.0f, 1.0f, 0.0f);
+    return true;
+}
+
+bool PhysicsSystem::SetCharacterState(entt::registry &registry, entt::entity entity, const glm::vec3 &position,
+                                      const glm::vec3 &velocity)
+{
+    if (!state_)
+    {
+        return false;
+    }
+    const auto found = state_->Characters.find(entity);
+    auto *transform = registry.try_get<TransformComponent>(entity);
+    auto *controller = registry.try_get<CharacterControllerComponent>(entity);
+    if (found == state_->Characters.end() || !transform || !controller)
+    {
+        return false;
+    }
+    State::CharacterRecord &record = found->second;
+    JPH::CharacterVirtual &character = *record.Character;
+    character.SetPosition(ToJolt(position));
+    character.SetLinearVelocity(ToJolt(velocity));
+
+    // Recompute contacts and ground state at the new position, so the next step starts like the server's.
+    const JPH::DefaultBroadPhaseLayerFilter broadPhaseFilter(state_->ObjectVsBroadPhaseLayerFilter,
+                                                             ToObjectLayer(PhysicsLayer::Character));
+    const JPH::DefaultObjectLayerFilter objectLayerFilter(state_->ObjectLayerPairFilter,
+                                                          ToObjectLayer(PhysicsLayer::Character));
+    character.RefreshContacts(broadPhaseFilter, objectLayerFilter, JPH::BodyFilter(), JPH::ShapeFilter(),
+                              PhysicsCore::GetTempAllocator());
+
+    transform->Translation = position;
+    record.LastPosition = position;
+    controller->Velocity = velocity;
+    controller->Grounded = character.GetGroundState() == JPH::CharacterVirtual::EGroundState::OnGround;
+    controller->GroundNormal = controller->Grounded ? ToGlm(character.GetGroundNormal()) : glm::vec3(0.0f, 1.0f, 0.0f);
+    return true;
 }
 
 void PhysicsSystem::OnCharacterDestroyed(entt::registry &registry, entt::entity entity)

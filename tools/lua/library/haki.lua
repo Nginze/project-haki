@@ -309,6 +309,49 @@ function physics.raycast(origin, direction, maxDistance, includeTriggers) end
 ---@return HakiEntity[]
 function physics.overlap_sphere(center, radius, includeTriggers) end
 
+-- Online play: scenes with "physics": {"networked": true} predict the local player, reconcile it with
+-- server snapshots and interpolate remote players.
+
+---@class HakiNetJoinOptions
+---@field host string? Server address; defaults to "127.0.0.1".
+---@field port integer UDP port of the game server.
+---@field session integer Session ID from matchmaking.
+---@field player integer This client's player ID.
+---@field token integer Join token from matchmaking (64-bit integer).
+
+---@class HakiNetStats
+---@field server_tick integer Newest snapshot received.
+---@field acked_input integer Newest input the server has applied.
+---@field last_input integer Newest input sent.
+---@field pending_inputs integer Inputs sent but not yet applied by the server (replayed on a correction).
+---@field corrections integer Times the local player was snapped back to the server state.
+---@field last_correction number Metres moved by the latest correction.
+---@field snapshots integer Snapshots buffered for interpolation.
+---@field remote_players integer
+---@field render_tick number Server tick remote players are currently shown at.
+
+---@return boolean
+function physics.is_networked() end
+
+---Joins a server session. Errors when the scene's physics is not networked.
+---@param options HakiNetJoinOptions
+function physics.connect(options) end
+
+function physics.disconnect() end
+
+---@alias HakiNetStatus "offline"|"connecting"|"connected"|"error"
+---@return HakiNetStatus status
+---@return string? reason
+function physics.net_status() end
+
+---@return HakiNetStats?
+function physics.net_stats() end
+
+---The entity standing in for a remote player, if that player is in the session.
+---@param playerId integer
+---@return HakiEntity?
+function physics.remote_player(playerId) end
+
 ---@class HakiMoveInput
 ---@field x number Right, normalized with y to length <= 1.
 ---@field y number Forward.

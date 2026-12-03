@@ -13599,6 +13599,11 @@
   "prefabs": [],
   "assetCatalog": "Catalog.json",
   "script": "arena_rules.lua",
+  "physics": {
+    "networked": true,
+    "reconcileEpsilon": 0.05,
+    "interpolationDelayTicks": 6
+  },
   "environment": {
     "texture": "engine.texture.environment.qwantani-dusk",
     "intensity": 0.45,

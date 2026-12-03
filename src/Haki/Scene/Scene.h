@@ -4,6 +4,7 @@
 #include "Haki/Scene/Components.h"
 #include "Haki/Scene/SceneCamera.h"
 #include "Haki/Scripting/ScriptSystem.h"
+#include "Haki/Systems/NetworkedPhysicsSystem.h"
 #include "Haki/Systems/PhysicsSystem.h"
 
 #include <entt/entt.hpp>
@@ -12,6 +13,7 @@
 #include <filesystem>
 #include <string>
 #include <cstddef>
+#include <memory>
 #include <optional>
 
 namespace Haki
@@ -90,8 +92,17 @@ public:
     void SetEnvironment(const EnvironmentData &environment) { environment_ = environment; }
     const EnvironmentData &GetEnvironment() const { return environment_; }
     // Initialized lazily on the first runtime update once PhysicsCore is initialized.
-    PhysicsSystem &GetPhysics() { return physics_; }
-    const PhysicsSystem &GetPhysics() const { return physics_; }
+    PhysicsSystem &GetPhysics() { return *physics_; }
+    const PhysicsSystem &GetPhysics() const { return *physics_; }
+    // Swaps in the server-authoritative physics system (scene JSON "physics": {"networked": true}).
+    // Only possible before physics is initialized; returns false afterwards.
+    bool UseNetworkedPhysics(const NetworkedPhysicsSettings &settings = {});
+    // The networked physics system, or null when the scene uses local physics.
+    NetworkedPhysicsSystem *GetNetworkedPhysics() { return dynamic_cast<NetworkedPhysicsSystem *>(physics_.get()); }
+    const NetworkedPhysicsSystem *GetNetworkedPhysics() const
+    {
+        return dynamic_cast<const NetworkedPhysicsSystem *>(physics_.get());
+    }
 
     // Lua scripting. Initialized lazily once the scene has a scene script or any ScriptComponent.
     ScriptSystem &GetScripts() { return scripts_; }
@@ -142,7 +153,7 @@ private:
 
     entt::registry registry_;
     // Declared after the registry so it is destroyed (and detaches its registry hooks) first.
-    PhysicsSystem physics_;
+    std::unique_ptr<PhysicsSystem> physics_ = std::make_unique<PhysicsSystem>();
     // Declared after physics so scripts (which query physics) shut down first.
     ScriptSystem scripts_;
     std::filesystem::path scriptRoot_ = "Assets/Scripts";

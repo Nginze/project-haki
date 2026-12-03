@@ -1641,6 +1641,9 @@ class PackImporter:
             existing_scene = load_json(existing_scene_path)
             if "environment" in existing_scene:
                 scene["environment"] = existing_scene["environment"]
+            # Hand-authored scene settings the Blender export doesn't know about.
+            if "physics" in existing_scene:
+                scene["physics"] = existing_scene["physics"]
         if has_environment:
             # Missing inherits the engine default; null explicitly disables skybox/IBL.
             scene["environment"] = scene_environment

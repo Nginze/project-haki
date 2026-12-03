@@ -62,10 +62,19 @@ struct EntityDescription
     std::optional<ScriptComponent> Script;
 };
 
+// Scene-level physics options (scene JSON "physics").
+struct ScenePhysicsDescription
+{
+    bool Networked = false;          // use NetworkedPhysicsSystem: server-authoritative online play
+    float ReconcileEpsilon = 0.05f;  // metres of prediction error tolerated before snapping to the server
+    int InterpolationDelayTicks = 6; // how far behind the newest snapshot remote players are shown
+};
+
 struct SceneDescription
 {
     std::string Id;
     std::optional<EnvironmentDescription> Environment;
+    ScenePhysicsDescription Physics;
     std::string Script; // optional scene-level Lua script, relative to the scripts root
     std::vector<EntityDescription> Entities;
 };

@@ -227,6 +227,14 @@ namespace Haki
         std::unordered_map<std::string, ScriptValue> Properties;
     };
 
+    // A remote player in a networked scene. Its transform and CharacterController outputs (Velocity,
+    // Grounded) are written from interpolated server snapshots; it gets no local physics character.
+    struct NetworkProxyComponent
+    {
+        std::uint32_t PlayerId = 0;
+        float SecondsSinceSeen = 0.0f; // the proxy is removed once its player is gone from snapshots
+    };
+
     // Marks the locally controlled character (read by the PlayerControllerSystem).
     struct PlayerInputComponent
     {

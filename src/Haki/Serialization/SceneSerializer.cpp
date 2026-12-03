@@ -515,6 +515,49 @@ bool ParseColorIntensity(const Json &value, glm::vec3 &color, float &intensity,
     return valid;
 }
 
+bool ParseScenePhysics(const Json &value, ScenePhysicsDescription &physics, const std::filesystem::path &source,
+                       const std::string &pointer, std::vector<SerializationError> &errors)
+{
+    if (!value.is_object())
+    {
+        JsonUtils::AddError(errors, source, pointer, "Expected an object");
+        return false;
+    }
+    bool valid = JsonUtils::ValidateFields(value, {"networked", "reconcileEpsilon", "interpolationDelayTicks"}, source,
+                                           pointer, errors);
+    if (value.contains("networked"))
+    {
+        if (value["networked"].is_boolean()) physics.Networked = value["networked"].get<bool>();
+        else
+        {
+            JsonUtils::AddError(errors, source, pointer + "/networked", "Expected a boolean");
+            valid = false;
+        }
+    }
+    if (value.contains("reconcileEpsilon"))
+    {
+        const float epsilon = value["reconcileEpsilon"].is_number() ? value["reconcileEpsilon"].get<float>() : -1.0f;
+        if (std::isfinite(epsilon) && epsilon > 0.0f) physics.ReconcileEpsilon = epsilon;
+        else
+        {
+            JsonUtils::AddError(errors, source, pointer + "/reconcileEpsilon", "Expected a positive finite number");
+            valid = false;
+        }
+    }
+    if (value.contains("interpolationDelayTicks"))
+    {
+        const Json &delay = value["interpolationDelayTicks"];
+        if (delay.is_number_integer() && delay.get<int>() >= 0 && delay.get<int>() <= 60)
+            physics.InterpolationDelayTicks = delay.get<int>();
+        else
+        {
+            JsonUtils::AddError(errors, source, pointer + "/interpolationDelayTicks", "Expected an integer from 0 to 60");
+            valid = false;
+        }
+    }
+    return valid;
+}
+
 bool ParseEnvironment(const Json &value, EnvironmentDescription &environment,
                       const std::filesystem::path &source, const std::string &pointer,
                       std::vector<SerializationError> &errors)
@@ -1408,7 +1451,7 @@ SceneLoadResult SceneSerializer::Deserialize(const std::filesystem::path &source
         *catalog_ = std::move(next);
     }
     bool valid = JsonUtils::ValidateFields(document,
-                                            {"type", "version", "id", "environment", "entities", "prefabs", "script", "assetCatalog"},
+                                            {"type", "version", "id", "environment", "physics", "entities", "prefabs", "script", "assetCatalog"},
                                             source, "", result.Errors);
     valid = JsonUtils::ValidateHeader(document, "haki.scene", source, result.Errors) && valid;
     if (!document.contains("id") || !document["id"].is_string())
@@ -1433,6 +1476,10 @@ SceneLoadResult SceneSerializer::Deserialize(const std::filesystem::path &source
     {
         // Project scenes import the engine catalog. Standalone catalogs may omit it.
         description.Environment.emplace();
+    }
+    if (document.contains("physics"))
+    {
+        valid = ParseScenePhysics(document["physics"], description.Physics, source, "/physics", result.Errors) && valid;
     }
     bool sceneScriptPathValid = false;
     if (document.contains("script"))
@@ -1758,6 +1805,13 @@ SceneLoadResult SceneSerializer::Deserialize(const std::filesystem::path &source
         }
     }
     scene->SetScripting(sceneScriptRoot, description.Script);
+    if (description.Physics.Networked)
+    {
+        NetworkedPhysicsSettings settings;
+        settings.ReconcileEpsilon = description.Physics.ReconcileEpsilon;
+        settings.InterpolationDelayTicks = description.Physics.InterpolationDelayTicks;
+        scene->UseNetworkedPhysics(settings);
+    }
     if (!result.Errors.empty())
     {
         return result;

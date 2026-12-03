@@ -11,6 +11,7 @@
 #include "Haki/Renderer/Font.h"
 #include "Haki/Scene/Components.h"
 #include "Haki/Systems/AnimationSystem.h"
+#include "Haki/Systems/NetworkedPhysicsSystem.h"
 #include "Haki/Systems/PhysicsSystem.h"
 #include "Haki/Systems/PlayerControllerSystem.h"
 
@@ -22,6 +23,7 @@
 #include <cmath>
 #include <sstream>
 #include <stdexcept>
+#include <limits>
 #include <tuple>
 #include <unordered_map>
 #include <unordered_set>
@@ -718,6 +720,75 @@ void RegisterPhysics(sol::state &lua, ScriptRuntime &rt)
             result[index++] = LuaEntity{entity};
         }
         return result;
+    };
+
+    // Online play (scenes with "physics": {"networked": true}).
+    auto networked = [&rt]() -> NetworkedPhysicsSystem * { return dynamic_cast<NetworkedPhysicsSystem *>(rt.Physics); };
+    physics["is_networked"] = [networked] { return networked() != nullptr; };
+    physics["connect"] = [networked](const sol::table &options) {
+        NetworkedPhysicsSystem *net = networked();
+        if (!net)
+        {
+            throw std::runtime_error("scene physics is not networked (set \"physics\": {\"networked\": true} in the scene JSON)");
+        }
+        // Lua integers are 64-bit; doubles would lose precision on large join tokens.
+        auto integer = [&options](const char *key, std::int64_t min, std::int64_t max) {
+            const sol::object value = options[key];
+            lua_State *L = value.lua_state();
+            value.push(L);
+            const bool isInteger = lua_isinteger(L, -1) != 0;
+            const std::int64_t result = isInteger ? lua_tointeger(L, -1) : 0;
+            lua_pop(L, 1);
+            if (!isInteger || result < min || result > max)
+            {
+                throw std::runtime_error(std::string("physics.connect: '") + key + "' must be an integer from " +
+                                         std::to_string(min) + " to " + std::to_string(max));
+            }
+            return result;
+        };
+        NetJoinParams params;
+        params.Host = options.get_or<std::string>("host", "127.0.0.1");
+        params.Port = static_cast<std::uint16_t>(integer("port", 1, 65535));
+        params.Session = static_cast<std::uint64_t>(integer("session", 0, std::numeric_limits<std::int64_t>::max()));
+        params.Player = static_cast<std::uint32_t>(integer("player", 0, std::numeric_limits<std::uint32_t>::max()));
+        params.Token = static_cast<std::uint64_t>(integer("token", 0, std::numeric_limits<std::int64_t>::max()));
+        if (!net->Connect(params))
+        {
+            throw std::runtime_error("physics.connect: " + net->GetStateReason());
+        }
+    };
+    physics["disconnect"] = [networked] {
+        if (NetworkedPhysicsSystem *net = networked()) net->Disconnect();
+    };
+    physics["net_status"] = [networked]() -> std::tuple<std::string, sol::optional<std::string>> {
+        const NetworkedPhysicsSystem *net = networked();
+        if (!net) return {"offline", sol::nullopt};
+        if (net->GetStateReason().empty()) return {ToString(net->GetState()), sol::nullopt};
+        return {ToString(net->GetState()), net->GetStateReason()};
+    };
+    physics["net_stats"] = [networked](sol::this_state state) -> sol::object {
+        sol::state_view lua(state);
+        const NetworkedPhysicsSystem *net = networked();
+        if (!net) return sol::make_object(lua, sol::lua_nil);
+        const NetPhysicsStats &stats = net->GetStats();
+        sol::table result = lua.create_table();
+        result["server_tick"] = stats.ServerTick;
+        result["acked_input"] = stats.AckedInput;
+        result["last_input"] = stats.LastInput;
+        result["pending_inputs"] = stats.PendingInputs;
+        result["corrections"] = stats.Corrections;
+        result["last_correction"] = stats.LastCorrection;
+        result["snapshots"] = stats.Snapshots;
+        result["remote_players"] = stats.RemotePlayers;
+        result["render_tick"] = stats.RenderTick;
+        return result;
+    };
+    physics["remote_player"] = [networked](lua_Integer playerId) -> sol::optional<LuaEntity> {
+        const NetworkedPhysicsSystem *net = networked();
+        if (!net || playerId < 0 || playerId > std::numeric_limits<std::uint32_t>::max()) return sol::nullopt;
+        const entt::entity entity = net->FindProxy(static_cast<std::uint32_t>(playerId));
+        if (entity == entt::null) return sol::nullopt;
+        return LuaEntity{entity};
     };
 }
 

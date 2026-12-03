@@ -16,6 +16,12 @@
 ---@field ground_height number?
 ---@field following boolean?
 ---@field camera_version integer?
+---@field server_host string
+---@field server_port integer
+---@field session integer
+---@field player_id integer
+---@field join_token integer
+---@field net_status string?
 local Rules = {
 	properties = {
 		player_name = "Player",
@@ -29,6 +35,12 @@ local Rules = {
 		coverage_max_x = 32.0,
 		coverage_min_z = -24.0,
 		coverage_max_z = 22.0,
+		-- Game server session to join (from matchmaking; the defaults match a local test session).
+		server_host = "127.0.0.1",
+		server_port = 9000,
+		session = 1001,
+		player_id = 1,
+		join_token = 9876543210123456,
 	},
 }
 
@@ -56,6 +68,19 @@ function Rules:acquire_camera()
 end
 
 function Rules:on_start()
+	-- Join the server session. The scene's networked physics then predicts the player, reconciles it
+	-- with server snapshots and shows the other players.
+	local ok, err = pcall(physics.connect, {
+		host = self.server_host,
+		port = self.server_port,
+		session = self.session,
+		player = self.player_id,
+		token = self.join_token,
+	})
+	if not ok then
+		log.warn("Playing offline:", err) -- the camera rules below still run
+	end
+
 	if not self:acquire_camera() then
 		log.warn(
 			"Arena camera needs a downward-facing primary camera above the player named",
@@ -66,6 +91,12 @@ end
 
 ---@param dt number
 function Rules:on_update(dt)
+	local status, reason = physics.net_status()
+	if status ~= self.net_status then
+		self.net_status = status
+		log.info("network:", status, reason or "")
+	end
+
 	if
 		self.camera_version ~= 5
 		or not self.camera

@@ -55,7 +55,7 @@ class PhysicsSystem
 {
 public:
     explicit PhysicsSystem(PhysicsSettings settings = {});
-    ~PhysicsSystem();
+    virtual ~PhysicsSystem();
 
     PhysicsSystem(const PhysicsSystem &) = delete;
     PhysicsSystem &operator=(const PhysicsSystem &) = delete;
@@ -63,12 +63,12 @@ public:
     PhysicsSystem &operator=(PhysicsSystem &&) = delete;
 
     // The registry must outlive this system, or Shutdown must be called before it is destroyed.
-    bool Initialize(entt::registry &registry);
-    void Shutdown();
+    virtual bool Initialize(entt::registry &registry);
+    virtual void Shutdown();
     bool IsInitialized() const { return state_ != nullptr; }
 
     // Creates pending bodies, then steps the simulation when deltaTime > 0.
-    void Update(entt::registry &registry, float deltaTime);
+    virtual void Update(entt::registry &registry, float deltaTime);
 
     // Contact begin/end events from the most recent step.
     const std::vector<PhysicsContactEvent> &GetContactEvents() const;
@@ -110,6 +110,16 @@ public:
     std::size_t GetBodyCount() const;
     std::size_t GetCharacterCount() const;
     const PhysicsSettings &GetSettings() const { return settings_; }
+
+protected:
+    // Moves one character by a single step with the given horizontal velocity, exactly as Update does
+    // (NetworkedPhysicsSystem replays buffered inputs with it). Writes the transform and controller outputs.
+    bool StepCharacter(entt::registry &registry, entt::entity entity, const glm::vec3 &desiredVelocity,
+                       float deltaTime);
+    // Places a character at an authoritative state (a reconciliation snap) and refreshes its ground contacts.
+    bool SetCharacterState(entt::registry &registry, entt::entity entity, const glm::vec3 &position,
+                           const glm::vec3 &velocity);
+    entt::registry *GetRegistry() const { return registry_; }
 
 private:
     struct State;
