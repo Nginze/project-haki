@@ -4,9 +4,11 @@ import (
 	"bytes"
 	"encoding/binary"
 	"encoding/json"
+	"fmt"
 	"log"
 	"net"
 	"net/http"
+	"strings"
 	"sync"
 	"time"
 )
@@ -100,6 +102,7 @@ func (s *Server) runSessionLoop(session *GameSession) {
 	ticker := time.NewTicker(time.Second / TickRate)
 	defer ticker.Stop()
 	defer s.endSession(session)
+	var lastSnapshotLog time.Time
 
 	for now := range ticker.C {
 		session.mu.Lock()
@@ -110,19 +113,51 @@ func (s *Server) runSessionLoop(session *GameSession) {
 		if err := session.SimulateTick(now); err != nil {
 			log.Printf("[Session %d] %v", session.SessionID, err)
 		}
-		payload := encodeSnapshot(session.SessionID, session.Tick, session.Snapshot())
+		players := session.Snapshot()
+		payload := encodeSnapshot(session.SessionID, session.Tick, players)
 		targets := make([]*net.UDPAddr, 0, len(session.Players))
 		for _, p := range session.Players {
 			if p.Connected && p.Addr != nil {
 				targets = append(targets, p.Addr)
 			}
 		}
+		var snapshotLog string
+		if now.Sub(lastSnapshotLog) >= SnapshotLogInterval {
+			lastSnapshotLog = now
+			snapshotLog = describeSnapshot(session, players, len(targets), len(payload))
+		}
 		session.mu.Unlock()
+
+		if snapshotLog != "" {
+			log.Print(snapshotLog)
+		}
 
 		for _, addr := range targets {
 			s.udpConn.WriteToUDP(payload, addr)
 		}
 	}
+}
+
+// SnapshotLogInterval is how often the tick loop logs the snapshot it just sent (not every tick).
+const SnapshotLogInterval = 2 * time.Second
+
+// describeSnapshot formats one sent snapshot for the log: one line per player with its state and
+// input queue. Caller holds session.mu.
+func describeSnapshot(session *GameSession, players []PlayerSnapshot, recipients, bytes int) string {
+	var b strings.Builder
+	fmt.Fprintf(&b, "[Session %d] snapshot tick %d: %d players, %d bytes to %d clients",
+		session.SessionID, session.Tick, len(players), bytes, recipients)
+	for _, ps := range players {
+		connected, queued := false, 0
+		if p, ok := session.Players[ps.PlayerID]; ok {
+			connected, queued = p.Connected, len(p.Inputs)
+		}
+		fmt.Fprintf(&b, "\n    player %d: pos (%.2f, %.2f, %.2f) vel (%.2f, %.2f) yaw %.2f grounded=%t grass=%t ack=%d queued=%d connected=%t",
+			ps.PlayerID, ps.PosX, ps.PosY, ps.PosZ, ps.VelX, ps.VelZ, ps.Yaw,
+			ps.Flags&SnapshotFlagGrounded != 0, ps.Flags&SnapshotFlagInGrass != 0,
+			ps.LastInputSeq, queued, connected)
+	}
+	return b.String()
 }
 
 func encodeSnapshot(sessionID uint64, tick uint32, players []PlayerSnapshot) []byte {
